@@ -24,7 +24,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .p{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 17px;border-radius:999px;border:1px solid var(--bord);background:var(--dos);color:#fff;font-size:14px;white-space:nowrap;text-decoration:none;transition:background .15s,color .15s,border-color .15s}
 .p:hover:not(:disabled){background:#1a2637;border-color:#fff}
 .p.plein,.p[aria-pressed=true]{background:var(--sig);color:#03050a;border-color:var(--sig);font-weight:700}
-.p.plein:hover:not(:disabled){background:#fff}
+.p.plein:hover:not(:disabled),.p[aria-pressed=true]:hover:not(:disabled){background:#fff}
 .p:disabled{opacity:.5;cursor:default}
 .p.petit{min-height:34px;padding:0 13px;font-size:13px}
 .p.grand{min-height:54px;padding:0 34px;font-size:17px}
