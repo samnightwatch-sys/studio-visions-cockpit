@@ -62,6 +62,7 @@ select.p{appearance:none;-webkit-appearance:none;max-width:220px}
 .bas{position:fixed;left:0;right:0;bottom:16px;z-index:5;display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 16px;pointer-events:none}
 .bas>*{pointer-events:auto}
 @media (min-width:761px){.avec-panneau .bas{right:372px}.avec-panneau .haut nav{position:relative;z-index:7}}
+@media (min-width:761px){.colonnes .bas{left:var(--g);right:var(--d)}}
 #modes{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
 #consigne{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 12px;max-width:min(980px,100%);padding:10px 16px;border-radius:18px;border:1px solid var(--trait);background:var(--dos);font-size:14.5px}
 #consigne:empty{display:none}
@@ -105,10 +106,38 @@ input[type=range]{accent-color:var(--ion);width:120px}
 .pal{display:flex;gap:3px;height:30px;margin:8px 0 10px}.pal button{flex:1;min-width:0;border:1px solid rgba(234,242,255,.25);border-radius:7px;padding:0;transition:flex .2s,border-color .15s}.pal button:hover,.pal button[aria-pressed=true]{flex:1.8;border-color:#fff}
 .sw{width:22px;height:22px;border-radius:6px;border:1px solid var(--bord)}
 /* Données autour de l'univers */
-#gauche,#droite{position:fixed;top:80px;z-index:4;width:236px;max-height:calc(100vh - 88px - var(--bas,20px));overflow:auto;scrollbar-width:none;padding:14px 14px 18px;background:rgba(3,5,10,.8)}
-#gauche{left:16px;border-left:1px solid var(--ion)}.avec-journal #gauche{left:92px}
-#droite{right:16px;width:262px;border-right:1px solid var(--ion)}
-#gauche>.k,#droite>.k,#panneau>.k+.lignes{margin-top:0}#gauche>.k:not(:first-child){display:block;margin-top:18px}
+#gauche,#droite{position:fixed;top:80px;z-index:4;max-height:calc(100vh - 88px - var(--bas,20px));background:rgba(3,5,10,.86)}
+/* Quand il y a la place, la barre du bas se met entre les colonnes, qui descendent alors jusqu'en bas. */
+.colonnes :is(#gauche,#droite){max-height:calc(100vh - 96px)}
+#droite,#g-corps{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(169,212,255,.6) rgba(169,212,255,.08)}
+#gauche{left:16px;width:var(--col,270px);display:flex;flex-direction:column;border-left:1px solid var(--ion)}
+#g-corps{flex:1 1 auto;min-height:0;padding:2px 14px 20px}
+#g-corps.suite{padding-bottom:44px;-webkit-mask-image:linear-gradient(#000 calc(100% - 46px),rgba(0,0,0,.12));mask-image:linear-gradient(#000 calc(100% - 46px),rgba(0,0,0,.12))}
+.g-haut{display:flex;gap:6px;padding:12px 14px 12px}.g-haut #b-aller{flex:1;justify-content:space-between}
+kbd{font:inherit;font-size:12px;color:var(--ion);letter-spacing:.04em}
+#g-poignee{position:absolute;top:0;right:-7px;bottom:0;width:14px;cursor:col-resize;touch-action:none}
+#g-poignee::after{content:"";position:absolute;left:6px;top:50%;width:3px;height:46px;border-radius:3px;background:var(--bord);transform:translateY(-50%);transition:height .15s,background .15s}
+#g-poignee:is(:hover,:focus-visible,.tient)::after{height:96px;background:var(--ion)}
+.sec{margin-top:16px}.sec-t{display:flex;align-items:center;gap:8px;width:100%;min-height:32px;padding:0;border:0;background:none;text-align:left}
+.sec-t .k{flex:1;margin:0}.sec-t em{font-style:normal;font-size:12.5px;color:var(--gris);font-variant-numeric:tabular-nums}
+.sec-t::after,.arbre .ch::after{content:"";flex:none;width:7px;height:7px;margin:0 3px;border:solid var(--ion);border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);transition:transform .18s}
+.sec-t[aria-expanded=true]::after,.arbre .ch[aria-expanded=true]::after{transform:rotate(45deg) translate(-2px,-2px)}
+.sec-t:hover .k{color:#fff}
+.sec .axe{display:block;margin:10px 0 0;color:var(--gris);font-size:12.5px}
+.lignes li{position:relative}.lignes li:has(>.vers)>button{padding-right:36px}
+.lignes .vers{position:absolute;z-index:1;top:5px;right:0;display:grid;place-items:center;width:30px;height:30px;padding:0;border-radius:8px;color:var(--ion);font-size:15px}
+.lignes .vers:hover{padding:0;background:#1a2637;color:#fff}
+.arbre{list-style:none;margin:4px 0 0;padding:0}.arbre .arbre{margin:0;padding-left:13px;border-left:1px solid var(--trait)}
+.arbre .ar{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:start;min-height:32px;border-radius:8px}
+.arbre .ar:hover{background:rgba(169,212,255,.1)}
+.arbre .ch{display:grid;place-items:center;width:24px;height:32px;padding:0;border:0;background:none}
+.arbre a{padding:6px 0;color:#fff;font-size:13.5px;line-height:1.4;text-decoration:none;overflow-wrap:anywhere}
+.arbre .base>a::after{content:"base";margin-left:7px;color:var(--ion);font-size:11.5px}
+.arbre em{padding:6px 0;color:var(--gris);font-size:12px;font-style:normal;font-variant-numeric:tabular-nums}
+.ctx.souci{color:var(--or)}
+#gauche .cmd{flex-wrap:wrap}.avec-journal #gauche{left:92px}
+#droite{right:16px;width:262px;padding:14px 14px 18px;border-right:1px solid var(--ion)}
+#g-corps>.k,#droite>.k,#panneau>.k+.lignes{margin-top:0}#g-corps>.k:not(:first-child){display:block;margin-top:20px}
 .grand{margin:4px 0 2px;font-size:54px;font-weight:700;line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
 .ctx{margin:4px 0 0;color:#c4d0e2;font-size:13px;line-height:1.45}.ctx b{color:#fff}
 .lignes{list-style:none;margin:6px 0 0;padding:0}.lignes li{border-top:1px solid var(--trait)}
@@ -177,6 +206,16 @@ dialog .sous{margin:14px 0 0;color:var(--gris);font-size:13.5px}
 .son{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 14px;font-size:13px;color:var(--gris)}.son .p{padding:0 11px}.son [aria-pressed=true]{background:var(--sig);border-color:var(--sig);color:#03050a}
 dialog .bloc{margin:0 0 16px;padding:14px 16px;border:1px solid var(--trait);border-radius:14px}
 dialog .bloc p{margin:8px 0 12px;font-size:14px;color:#d8e3f3;word-break:break-word;user-select:text}
+dialog ol{margin:0 0 16px;padding-left:22px}dialog ol li{margin:0 0 8px;line-height:1.5}dialog ol a{color:var(--ion)}
+dialog input[type=password]{width:100%;min-height:46px;padding:0 16px;border-radius:12px;border:1px solid var(--bord);background:#0b1220}
+dialog.aller{width:min(680px,calc(100vw - 24px));margin-top:min(12vh,110px);padding:0;overflow:hidden}
+.aller input{display:block;width:100%;min-height:60px;padding:0 22px;border:0;border-bottom:1px solid var(--trait);background:none;font-size:18px;outline:none}
+.aller ul{list-style:none;margin:0;padding:8px;max-height:min(58vh,520px);overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(169,212,255,.6) transparent}
+.aller li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;min-height:44px;padding:7px 14px;border-radius:12px;cursor:pointer}
+.aller li[aria-selected=true]{background:#1a2637}
+.aller li b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.aller li em{color:var(--ion);font-size:12.5px;font-style:normal}
+.aller li span{grid-column:1/-1;color:var(--gris);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.aller .rien{display:block;padding:18px 14px;color:var(--gris);cursor:default}
 dialog .pieds{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:18px}
 @media (max-width:1060px){.haut{grid-template-columns:auto minmax(0,1fr) auto}.marque .k{display:none}.haut nav .p{padding:0 12px}}
 @media (max-width:760px){
@@ -190,8 +229,98 @@ dialog .pieds{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margi
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 
+/* ═════════ Bureau créatif ═════════ */
+#fleches{display:flex;gap:4px;margin-left:4px;align-self:center}
+#fleches button{display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid var(--bord);border-radius:50%;background:var(--dos);color:#fff}
+#fleches button::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 0 2px 2px;transform:translateX(2px) rotate(45deg)}
+#fleches #b-apres::after{transform:translateX(-2px) rotate(225deg)}
+#fleches button:hover:not(:disabled){background:#1a2637;border-color:#fff}#fleches button:disabled{opacity:.38;cursor:default}
+#genre{display:inline-flex;margin-left:8px;border:1px solid var(--bord);border-radius:999px;background:var(--dos);overflow:hidden}
+#genre button{min-height:38px;padding:0 14px;border:0;background:none;color:#fff;font-size:14px}
+#genre button+button{border-left:1px solid var(--trait)}
+#genre button:hover{background:#1a2637}#genre button[aria-pressed=true],#genre button[aria-pressed=true]:hover{background:var(--sig);color:#03050a;font-weight:700}
+#genre button:focus-visible{outline-offset:-3px}
+#images>.enplus{outline:2px dashed rgba(169,212,255,.75);outline-offset:3px}
+.p:is(label){position:relative;cursor:pointer}.p>input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+.p:is(label):focus-within{outline:2px solid var(--ion);outline-offset:2px}
+
+/* Le lecteur, petit et discret, en bas à gauche */
+#lecteur{position:fixed;left:16px;bottom:16px;z-index:8;width:var(--lecteur,270px);border:1px solid rgba(234,242,255,.2);border-radius:18px;background:rgba(16,22,34,.74);-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);box-shadow:0 10px 34px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.1)}
+.l-barre{display:flex;align-items:center;gap:4px;padding:7px 8px 9px}
+.l-image{flex:none;width:40px;height:40px;border-radius:10px;overflow:hidden;background:linear-gradient(140deg,#25324a,#0c121d)}
+.l-image img{display:block;width:100%;height:100%;object-fit:cover}
+.l-titre{flex:1;min-width:0;padding:3px 6px 3px 8px;border:0;border-radius:8px;background:none;text-align:left;line-height:1.25}
+.l-titre :is(b,span){display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.l-titre b{font-size:13px;color:#fff}.l-titre span{font-size:12px;color:#b6c3d6}
+.l-titre:hover,.l-cmd:hover{background:rgba(255,255,255,.1)}
+.l-cmd{flex:none;display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:none}
+.l-cmd::before{content:"";width:0;height:0;border:solid transparent;border-width:7px 0 7px 11px;border-left-color:#fff;margin-left:2px}
+.l-cmd.joue::before{width:11px;height:14px;margin:0;border:solid #fff;border-width:0 4px;box-sizing:border-box}
+.l-cmd.suivant{grid-auto-flow:column;justify-content:center;align-content:center}.l-cmd.suivant::before{border-width:6px 0 6px 9px;margin:0}.l-cmd.suivant::after{content:"";width:2.5px;height:12px;background:#fff}
+.l-temps{position:absolute;left:14px;right:14px;bottom:3px;height:2px;border-radius:2px;background:rgba(255,255,255,.16);overflow:hidden}
+.l-temps>i{display:block;height:100%;background:rgba(255,255,255,.85);transform-origin:0 50%;transform:scaleX(0);transition:transform 1s linear}
+#musique-plus{position:absolute;left:0;bottom:calc(100% + 8px);width:max(100%,300px);max-height:min(62vh,560px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(169,212,255,.6) transparent;padding:16px;border:1px solid rgba(234,242,255,.2);border-radius:18px;background:rgba(10,15,24,.96);box-shadow:0 14px 44px rgba(0,0,0,.5)}
+#musique-plus .cmd{flex-wrap:wrap}#musique-plus .sep{display:block;margin-top:18px}
+
+/* La session, en bas à droite */
+#session{position:fixed;right:16px;bottom:16px;z-index:8;width:262px;padding:9px 10px 10px;border:1px solid rgba(234,242,255,.2);border-radius:18px;background:rgba(16,22,34,.8);-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);box-shadow:0 10px 34px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.1)}
+.s-nom{display:flex;justify-content:space-between;gap:10px;width:100%;min-height:28px;padding:2px 6px;border:0;border-radius:8px;background:none;text-align:left;font-size:13px}
+.s-nom b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.s-nom em{color:var(--ion);font-style:normal}.s-nom:hover{background:rgba(255,255,255,.1)}
+.s-vue{display:flex;gap:5px;height:44px;margin:4px 0 8px;align-items:center;justify-content:center;border-radius:10px}
+.s-vue span{color:#b6c3d6;font-size:12.5px}
+.s-vue button{flex:1;min-width:0;height:44px;padding:0;border:1px solid var(--trait);border-radius:8px;overflow:hidden;background:#0a0f18}
+.s-vue img{display:block;width:100%;height:100%;object-fit:cover}.s-vue button:hover{border-color:#fff}
+.s-cmd{display:flex;gap:6px}.s-cmd .p{min-height:34px;padding:0 12px}.s-cmd .plein{flex:1}
+.depose #session{border-color:var(--or);box-shadow:0 0 0 3px rgba(240,194,122,.4)}.depose .s-vue{border:1px dashed var(--or)}
+.avec-panneau:not(.avec-dossier) #session{display:none}
+
+/* La place de chacun */
+#gauche{max-height:calc(100vh - 170px)!important}
+#droite{max-height:calc(100vh - 252px)!important}
+#journal{max-height:calc(100vh - 190px)}
+@media (min-width:761px){body:not(.serre) .bas{left:var(--bg,0px);right:var(--bd,0px)}body.serre .bas{bottom:170px;left:0;right:0}body.serre.avec-panneau .bas{right:372px}.serre #gauche{max-height:calc(100vh - 88px - max(170px,var(--bas,20px)))!important}.avec-dossier .bas{display:none}}
+
+/* La page d'un dossier */
+#dossier{position:fixed;top:68px;left:var(--gd,0px);right:0;bottom:0;z-index:6;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(169,212,255,.6) transparent;background:rgba(4,7,13,.97);border-top:1px solid var(--trait)}
+.d-page{max-width:1280px;padding:26px clamp(16px,3vw,44px) 210px}
+.d-page>header{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:18px 28px}
+.d-page>header>div:first-child{min-width:0;flex:1 1 300px}
+.d-page h1{margin:4px 0 6px;font-size:clamp(30px,4.2vw,58px);line-height:1;letter-spacing:-.045em;text-wrap:balance;overflow-wrap:anywhere}
+.d-page .cmd{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.d-page section{margin-top:34px;min-width:0}
+.d-page h2{display:flex;align-items:baseline;gap:10px;margin:0 0 12px;font-size:20px;letter-spacing:-.02em}.d-page h2 em{color:var(--ion);font-size:14px;font-style:normal;font-weight:400}
+.d-apps{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.d-apps button{position:relative;width:54px;height:58px;padding:3px 3px 7px;border:0;border-radius:14px;background:none;transition:transform .16s}
+.d-apps button:hover{transform:translateY(-4px)}.d-apps img{display:block;width:48px;height:48px}
+.d-apps .ouverte::after{content:"";position:absolute;left:50%;bottom:1px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--ion)}
+.d-cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));gap:14px}
+.carte{display:flex;flex-direction:column;gap:3px;min-width:0;padding:0 0 12px;border:1px solid var(--trait);border-radius:14px;overflow:hidden;background:#0a101b;color:#fff;text-align:left;text-decoration:none;transition:border-color .15s,background .15s}
+.carte:hover{border-color:#fff;background:#111a29}
+.carte .vignette{position:relative;display:grid;place-items:center;height:118px;margin-bottom:8px;background:linear-gradient(150deg,#1b2940,#0a101b);overflow:hidden}
+.carte .vignette i{color:var(--ion);font-size:21px;font-style:normal;font-weight:700;letter-spacing:-.02em}
+.carte .vignette img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.carte>b,.carte>span:last-child{padding:0 14px}.carte>b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}.carte>span:last-child{color:var(--gris);font-size:12.5px}
+.d-colonnes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:0 30px}
+.d-colonnes .lignes{max-height:420px;overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(169,212,255,.6) transparent;padding-right:6px}
+.lignes li:has(>.vers)>:is(a,button):not(.vers){padding-right:44px}
+.lignes button.vers{border:0;background:none;width:30px}
+.d-pistes{max-width:640px}
+.d-clip{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 20px;max-width:800px;margin-bottom:14px;padding:14px 18px;border:1px solid rgba(240,194,122,.6);border-radius:14px}
+.d-clip b,.d-clip div>span:not(.k){display:block}.d-clip b{font-size:18px}.d-clip div>span:not(.k){color:#c4d0e2;font-size:13.5px}.d-clip .k{color:var(--or)}.d-clip .cmd{margin:0}
+.d-images{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px;margin-top:14px}
+.d-images button{position:relative;aspect-ratio:1;padding:0;border:0;border-radius:10px;overflow:hidden;background:#0a101b}
+.d-images img{display:block;width:100%;height:100%;object-fit:cover}.d-images .detouree img{object-fit:contain}
+.d-images button:hover{outline:2px solid var(--sig)}.d-images [aria-pressed=true]{outline:4px solid var(--or)!important;outline-offset:-4px}
+.d-images i{position:absolute;right:6px;bottom:6px;padding:2px 8px;border-radius:999px;background:rgba(3,5,10,.82);color:#fff;font-size:12px;font-style:normal}
+.avec-dossier #noms,.avec-dossier #droite,.avec-dossier #journal{visibility:hidden}
+.avec-dossier #panneau{z-index:9}
+dialog .champ{display:block;margin:0 0 12px}dialog .champ span{display:block;margin-bottom:5px}dialog input[type=url]{width:100%;min-height:46px;padding:0 16px;border-radius:12px;border:1px solid var(--bord);background:#0b1220}
+body:has(#entree:not([hidden],.part)) :is(#lecteur,#session,#dossier){visibility:hidden}
+body:has(#cerveau:not([hidden])) :is(#lecteur,#session){display:none}
+@media (max-width:760px){#lecteur,#session{display:none}#dossier{left:0;top:112px}#fleches{display:none}.d-images{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}}
+@media (prefers-reduced-motion:reduce){.l-temps>i,.d-apps button{transition:none}}
+
 /* Réservé à Ghostview sur le Mac */
-[data-a=hybride],[data-a=hybride-ab],[data-a=prompt-etincelle],[data-a=telecharger],[data-a=tout-choisir],[data-a=serie-paire],[data-c=prompt],[data-c=fusion],.avance{display:none!important}
+[data-a=hybride],[data-a=hybride-ab],[data-a=prompt-etincelle],[data-a=telecharger],[data-a=tout-choisir],[data-a=session],#session,#lecteur,#dossier,[data-a=serie-paire],[data-c=prompt],[data-c=fusion],.avance{display:none!important}
 
 </style></head>
 <body>
@@ -200,14 +329,14 @@ dialog .pieds{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margi
 <div id="noms"></div>
 
 <header class="haut">
-  <div class="marque"><b>Studio Visions</b><span class="k">Odyssée</span></div>
+  <div class="marque"><b>Studio Visions</b><span class="k">Odyssée</span><span id="fleches"><button id="b-avant" disabled title="Vue précédente (⌘ [ ou bouton de la souris)" aria-label="Vue précédente"></button><button id="b-apres" disabled title="Vue suivante (⌘ ])" aria-label="Vue suivante"></button></span></div>
   <form id="recherche" role="search"><label class="cache" for="q">Chercher une idée</label>
     <input id="q" type="search" placeholder="Une idée, une émotion, un mot…" autocomplete="off" spellcheck="false"><button class="p plein">Chercher</button></form>
-  <nav><button class="p" id="b-cerveau">Cerveau</button><span hidden id="b-donnees"></span><span hidden id="b-musique"></span><button class="p" id="b-aide">Aide</button></nav>
+  <nav><button class="p" id="b-cerveau">Cerveau</button><span hidden id="b-donnees"></span><button class="p" id="b-aide">Aide</button></nav>
 </header>
 
 <aside id="journal" aria-label="Journal du voyage" hidden></aside>
-<aside id="gauche" aria-label="Écosystème" hidden></aside>
+<aside id="gauche" hidden><button id="b-aller"></button><button id="b-discret"></button><div id="g-corps"></div><div id="g-poignee"></div></aside>
 <aside id="droite" aria-label="Ce qu’on peut en faire" hidden></aside>
 <aside id="panneau" aria-label="Visuel choisi" hidden></aside>
 
@@ -216,8 +345,13 @@ dialog .pieds{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margi
   <nav id="modes" aria-label="Façons de chercher">
     <button class="p" data-mode="carte">Carte</button><button class="p" data-mode="boules">Boules</button><button class="p" data-mode="derive">Dérive</button><button class="p" data-mode="traversee">Traversée</button>
     <button class="p" data-mode="croiser">Croiser</button><button class="p" data-mode="contraires">Contraires</button><button class="p" data-mode="etincelle">Étincelle</button>
+    <span id="genre" role="group" aria-label="Fichiers affichés (V : vidéos)"><button data-genre="tout" aria-pressed="true">Tout</button><button data-genre="image" aria-pressed="false">Images</button><button data-genre="video" aria-pressed="false" title="Vidéos seulement (V)">Vidéos</button></span>
   </nav>
 </div>
+
+<aside id="lecteur" aria-label="Musique"></aside>
+<aside id="session" aria-label="Session"></aside>
+<main id="dossier" aria-label="Dossier" tabindex="-1" hidden></main>
 
 <div id="choix" role="toolbar" aria-label="Images choisies" hidden></div>
 
@@ -237,6 +371,7 @@ dialog .pieds{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margi
       <li><b>Bouger</b><span>Glisse pour tourner, fais défiler à deux doigts pour avancer, ⌥ + glisser pour te déplacer.</span></li>
       <li><b>Partir</b><span>Clique sur une image : ses associations viennent à toi. Clique sur l’une d’elles, et ainsi de suite.</span></li>
       <li><b>Chercher</b><span>Écris une idée en haut, ou choisis une façon de chercher en bas de l’écran.</span></li>
+      <li><b>Revenir</b><span>Les flèches en haut, ou ⌘Z. Touche V : vidéos seulement.</span></li>
       <li><b>Boules</b><span>Une boule par série. Des liens montrent celles qui vont bien ensemble. Clique sur une boule pour t’en approcher.</span></li>
       <li><b>Garder</b><span>Tes étapes s’affichent à gauche. Envoie ce qui te plaît dans le Cerveau, pour relier images et idées.</span></li>
     </ul>
@@ -285,7 +420,7 @@ let D0 = 44;   // distance qui montre tout l'univers
     const nb = Math.max(1, Math.min(q.n || 8, 120)), audace = Math.max(0, Math.min(q.audace || 0, 1)), sauf = new Set([...(q.sauf || []).map(id => RANG.get(id)), ...src.map(s => s[0])]);
     let l = classer(i => src.reduce((s, [j, w]) => s + w * sim(i, j), 0), i => {
       const x = D.items[i];
-      return !sauf.has(i) && (!q.contenu || x.contenu === q.contenu) && (!q.ambiance || x.ambiance === q.ambiance) && (!q.autreContenu || x.contenu !== q.autreContenu) && (!q.autreAmbiance || x.ambiance !== q.autreAmbiance);
+      return !sauf.has(i) && (!q.type || x.type === q.type) && (!q.contenu || x.contenu === q.contenu) && (!q.ambiance || x.ambiance === q.ambiance) && (!q.autreContenu || x.contenu !== q.autreContenu) && (!q.autreAmbiance || x.ambiance !== q.autreAmbiance);
     });
     if (q.oppose) l.reverse();
     else if (audace > .01) {
@@ -299,7 +434,7 @@ let D0 = 44;   // distance qui montre tout l'univers
     if (a === undefined || b === undefined || a === b) return [];
     const chemin = [a], pris = new Set([a, b]);
     for (let e = 1; e < nb - 1; e++) {
-      const t = e / (nb - 1), x = varier(classer(i => sim(i, a) * (1 - t) + sim(i, b) * t, i => !pris.has(i)), 1, [...chemin.slice(-6), b])[0];
+      const t = e / (nb - 1), x = varier(classer(i => sim(i, a) * (1 - t) + sim(i, b) * t, i => !pris.has(i) && (!p.get('type') || D.items[i].type === p.get('type'))), 1, [...chemin.slice(-6), b])[0];
       if (x !== undefined) { chemin.push(x); pris.add(x); }
     }
     return ids([...chemin, b]);
@@ -489,7 +624,8 @@ function fenetre(titre, corps, boutons, pret) {
     const d = document.createElement('dialog');
     d.setAttribute('aria-label', titre);
     d.innerHTML = `<form method="dialog"><h2>${esc(titre)}</h2>${corps}<div class="pieds"><button type="button" class="p" data-fermer>Fermer</button>${boutons.map(([v, l], i) => `<button class="p${i === boutons.length - 1 ? ' plein' : ''}" value="${v}">${esc(l)}</button>`).join('')}</div></form>`;
-    d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-fermer]')) d.close(''); });
+    // Un clic à côté ferme la fenêtre, sauf quand on y colle une clé : en revenant de Notion, on la perdrait.
+    d.addEventListener('click', e => { if ((e.target === d && !d.querySelector('input[type=password]')) || e.target.closest('[data-fermer]')) d.close(''); });
     d.addEventListener('close', () => { const c = d.querySelector('input[type=text]'); const champs = Object.fromEntries(new FormData(d.querySelector('form'))); d.remove(); fin(d.returnValue ? {v:d.returnValue, t:c ? c.value.trim() : '', champs} : null); });
     document.body.append(d); d.showModal();
     if (pret) pret(d);
@@ -510,7 +646,8 @@ let base, pos, but, eclat, eclatBut, taille, tailleBut;   // place, luminosité 
 const it = id => I[PAR.get(id)];
 const pf = id => P.fiches[id] || {};
 const titre = x => pf(x.id).titre || x.titre;
-const libre = i => I[i] && !pf(I[i].id).corbeille;
+let genre = 'tout';   // tout, image ou video
+const libre = i => I[i] && !pf(I[i].id).corbeille && (genre === 'tout' || I[i].type === genre);
 
 // ═════════ Image 3D ═════════
 const toile = $('ciel'), gl = toile.getContext('webgl2', {antialias:true, alpha:false, powerPreference:'high-performance'});
@@ -802,7 +939,7 @@ function placerVedettes() {
     e.style.transform = `translate(${e._r[0]}px,${e._r[1]}px) scale(${w / 200})`;
     e.classList.toggle('choisi', x.id === choisi); e.classList.toggle('ab', x.id === depart);
     const pris = choix.has(x.id);
-    e.classList.toggle('pris', pris); e.classList.toggle('relie', relies.has(x.id));
+    e.classList.toggle('pris', pris); e.classList.toggle('relie', relies.has(x.id)); e.classList.toggle('enplus', mode === 'session' && idees.includes(x.id));
     if (pris || relies.has(x.id)) e.style.setProperty('--trait', 600 / w + 'px');
     if (w * dpr > 520 && !e.dataset.hd && x.type !== 'video') { e.dataset.hd = 1; const g = new Image(); g.onload = () => { if (e.isConnected) e.src = g.src; }; g.src = urlVue(x); }
   }
@@ -847,7 +984,9 @@ function placerNoms() {
 }
 
 // ═════════ Disposer les images ═════════
+let derniereVue = null;   // ce qui est rassemblé devant nous, pour pouvoir y revenir
 function revenirCarte() {
+  marquerVue(); derniereVue = null;
   poste = null; majDonnees(); fils = []; filsBut = 0;
   but.set(base); eclatBut.fill(1); tailleBut.fill(2);
   for (let i = 0; i < N; i++) if (!libre(i)) { eclatBut[i] = 0; tailleBut[i] = 0; }
@@ -855,6 +994,7 @@ function revenirCarte() {
 }
 /** Rassemble des images devant nous. places : [[id, x, y, taille]…], liens : [[id, id]…]. */
 function montrer(places, liens = [], centreId) {
+  marquerVue(); derniereVue = [places, liens, centreId];
   const c = centreId !== undefined ? PAR.get(centreId) : -1;
   const o = poste ? poste.centre : c >= 0 ? [base[c * 3], base[c * 3 + 1], base[c * 3 + 2]] : [vise.x, vise.y, vise.z];
   vise.b = borner(vise.b, -.5, .5);
@@ -881,7 +1021,14 @@ function cadrer() {
   const tt = document.querySelector('#consigne [data-a=telecharger]');
   if (tt) { tt.hidden = !poste || poste.ids.length < 2; tt.textContent = tt.hidden ? '' : `Tout télécharger (${poste.ids.length})`; }
   document.body.classList.toggle('avec-panneau', !$('panneau').hidden);
-  const grand = L > 760, large = donneesVisibles() && L - ($('panneau').hidden ? 292 : 372) - ($('journal').hidden ? 16 : 92) - 250 >= 420, droite = !$('panneau').hidden && grand ? 372 : large && poste ? 292 : 0, gauche = (!$('journal').hidden && grand ? 92 : 16) + (large ? 250 : 0);
+  const grand = L > 760, large = donneesVisibles() && L - ($('panneau').hidden ? 292 : 372) - ($('journal').hidden ? 16 : 92) - placeCol() >= 420, droite = !$('panneau').hidden && grand ? 372 : large && poste ? 292 : 0, gauche = (!$('journal').hidden && grand ? 92 : 16) + (large ? placeCol() : 0);
+  document.body.style.setProperty('--col', largeurCol() + 'px');
+  document.body.style.setProperty('--g', gauche + 'px'); document.body.style.setProperty('--d', droite + 'px');
+  // En bas : le lecteur à gauche, la session à droite, et la barre entre les deux (au-dessus si c'est trop étroit).
+  const bg = Math.max(gauche, largeurCol() + 32), bd = Math.max(droite, 294), serre = grand && L - bg - bd < 560;
+  document.body.classList.toggle('colonnes', large && !serre);
+  document.body.classList.toggle('serre', serre);
+  for (const [k, v] of [['--bg', bg], ['--bd', bd], ['--lecteur', largeurCol()], ['--gd', donneesVisibles() ? largeurCol() + 24 : 0]]) document.body.style.setProperty(k, v + 'px');
   const haut = grand ? 76 : 112, bas = !$('panneau').hidden && !grand ? H * .6 : $('modes').offsetHeight + $('consigne').offsetHeight + 46;
   const w = Math.max(160, L - droite - gauche - 30), h = Math.max(160, H - haut - bas);
   poserBas();
@@ -902,7 +1049,7 @@ try { audace = borner(parseFloat(localStorage.getItem('ghostview.audace') ?? '.4
 const choix = new Set();     // images choisies avec Majuscule
 let majTenue = false, serie = null, projet = null, relies = new Set();   // relies : images éclairées par une ligne de données survolée
 const melange = new Map();   // identifiant → poids (de −1 à 1)
-const chercher = async q => (await api('/odyssee/chercher', q)).ids;
+const chercher = async q => (await api('/odyssee/chercher', genre === 'tout' ? q : {...q, type:genre})).ids;
 /** Une seule recherche à la fois : si on en lance une autre, la première est abandonnée. */
 async function enCours(f) { const n = ++demande; const r = await essayer(f); return n === demande ? r : null; }
 
@@ -931,7 +1078,7 @@ function carte() {
 }
 async function traverser(a, b) {
   mode = 'traversee'; depart = a; rendreModes();
-  const r = await enCours(() => api(`/odyssee/traversee?a=${a}&b=${b}&n=${L < 760 ? 8 : 11}`));
+  const r = await enCours(() => api(`/odyssee/traversee?a=${a}&b=${b}&n=${L < 760 ? 8 : 11}${genre === 'tout' ? '' : '&type=' + genre}`));
   if (!r) return;
   if (r.ids.length < 2) { avis('Pas de chemin entre ces deux images'); return; }
   chemin = r.ids; choisi = null; voyage.push(...chemin.filter(x => !voyage.includes(x))); voyage = voyage.slice(-60);
@@ -990,9 +1137,9 @@ async function chercherIdee(q) {
   q = q.trim();
   if (!q) return;
   arreterPilote();
-  const rep = await enCours(() => Promise.all([api('/oeil/chercher', {q, n:L < 760 ? 18 : 34}), api('/odyssee/mots?m=' + encodeURIComponent(q)).catch(() => ({mots:[]}))]));
+  const rep = await enCours(() => Promise.all([api('/oeil/chercher', {q, n:genre === 'tout' ? (L < 760 ? 18 : 34) : 120}), api('/odyssee/mots?m=' + encodeURIComponent(q)).catch(() => ({mots:[]}))]));
   if (!rep) return;
-  const r = {...rep[0], ids:rep[0].ids.filter(it), mots:rep[1].mots};
+  const r = {...rep[0], ids:rep[0].ids.filter(id => it(id) && libre(PAR.get(id))).slice(0, L < 760 ? 18 : 34), mots:rep[1].mots};
   const moi = idee = {q, ...r, regardees:0};
   mode = 'idee'; $('q').value = q; choisi = null; $('panneau').hidden = true;
   const poser = () => {
@@ -1048,7 +1195,7 @@ const CARTES = [
 async function nouvelleEtincelle() {
   arreterPilote();
   mode = 'etincelle'; rendreModes();
-  const c = tirer(CARTES.filter(x => !etincelle || x !== etincelle.c)), dispo = I.filter((x, i) => x && x.type !== 'video' && libre(i) && x.w >= 700);
+  const c = tirer(CARTES.filter(x => !etincelle || x !== etincelle.c)), dispo = I.filter((x, i) => x && libre(i) && (genre === 'video' || (x.type !== 'video' && x.w >= 700)));
   if (!dispo.length) return;
   const ids = [centre && it(centre) && Math.random() < .5 ? centre : tirer(dispo).id];
   while (ids.length < c[1]) {
@@ -1117,6 +1264,8 @@ function rendreModes() {
   let h = '';
   if (mode === 'carte') h = '<span>Clique sur une image pour partir, ou sur le nom d’une famille pour t’en approcher.</span><button class="p petit" data-a="hasard">Partir au hasard</button>' + (vise.d < D0 * .8 ? '<button class="p petit" data-a="recul">Voir tout l’univers</button>' : '');
   else if (mode === 'boules') h = consigneBoules();
+  else if (mode === 'session') h = consigneSession();
+  else if (mode === 'accord' && accord) h = consigneAccord();
   else if (mode === 'derive') h = centre ? `<span>Près du centre, le familier. Au bord, l’inattendu.</span>${reglage()}<button class="p petit" data-a="autres">D’autres pistes</button><button class="p petit" data-a="pilote" aria-pressed="${!!pilote}">${pilote ? 'Arrêter le pilote' : 'Pilote automatique'}</button>` : '<span>Choisis une image pour commencer.</span><button class="p petit" data-a="hasard">Partir au hasard</button>';
   else if (mode === 'traversee') h = chemin.length ? `<span>${chemin.length} images pour passer de l’une à l’autre.</span><button class="p petit" data-a="hybride-ab">Prompt entre les deux</button><button class="p petit" data-a="garder-chemin">Garder cette traversée</button><button class="p petit" data-a="autre-arrivee">Autre arrivée</button>`
     : depart ? vig(depart, 'Départ') + '<span>Clique sur l’image d’arrivée.</span><button class="p petit" data-a="arrivee">Arrivée surprise</button>' : '<span>Clique sur l’image de départ. L’Odyssée trouvera le chemin jusqu’à une autre.</span>';
@@ -1139,7 +1288,7 @@ function rendreJournal() {
   const visible = l.length > 0;
   $('journal').hidden = !visible;
   if (!visible) return;
-  $('journal').innerHTML = `<span class="k">Journal</span><div class="j-liste">${l.slice(-30).map(id => `<button data-etape="${id}" aria-current="${id === centre}" aria-label="Revenir à : ${esc(titre(it(id)))}"><img class="mini" src="${esc(it(id).mini)}" alt=""></button>`).join('')}</div><div class="j-bas"><button class="p petit" data-a="voyage">Garder</button></div>`;
+  $('journal').innerHTML = `<span class="k">Journal</span><div class="j-liste">${l.slice(-30).map(id => `<button data-etape="${id}" aria-current="${id === centre}" aria-label="Revenir à : ${esc(titre(it(id)))}"><img class="mini" src="${esc(it(id).mini)}" alt=""></button>`).join('')}</div><div class="j-bas"><button class="p petit" data-a="voyage">Garder</button><button class="p petit" data-a="journal-vider" title="Vider le journal et revenir à la base (⌘Z pour annuler)">Vider</button></div>`;
 
 }
 const etoiles = (id, n) => `<div class="etoiles" role="group" aria-label="Note : ${n || 0} sur 5">${[1, 2, 3, 4, 5].map(k => `<button data-note="${k}" data-id="${id}" class="${k <= (n || 0) ? 'on' : ''}" aria-label="${k} étoile${k > 1 ? 's' : ''}">★</button>`).join('')}</div>`;
@@ -1154,7 +1303,7 @@ function rendrePanneau() {
     <div class="grille"><button class="p petit plein large" data-a="partir">${mode === 'derive' && centre === x.id ? 'D’autres pistes d’ici' : 'Partir d’ici'}</button>
       <button class="p petit" data-a="plus">Plus de ça</button><button class="p petit" data-a="moins">Moins de ça</button>
       <button class="p petit" data-a="traverser">${depart && depart !== x.id && !chemin.length ? 'Arriver ici' : 'Traverser d’ici'}</button><button class="p petit" data-a="contraires">Contraires</button>
-      <button class="p petit large" data-a="cerveau">Mettre dans le Cerveau</button></div>
+      <button class="p petit" data-a="session" title="Touche A">${dansSession().has(x.id) ? 'Retirer de la session' : 'Dans la session'}</button><button class="p petit" data-a="cerveau">Dans le Cerveau</button></div>
 `;
   p.scrollTop = 0;
   const vid = p.querySelector('.media video');
@@ -1185,7 +1334,8 @@ function choisir(id) { choisi = id; rendrePanneau(); }
 /** Clic sur une image : l'effet dépend de la façon de chercher. */
 function cliquer(id) {
   arreterPilote();
-  if (mode === 'carte' || mode === 'derive' || (mode === 'boules' && !poste)) voyager(id);
+  if (mode === 'session') cliquerSession(id);
+  else if (mode === 'carte' || mode === 'derive' || (mode === 'boules' && !poste)) voyager(id);
   else if (mode === 'traversee' && !chemin.length) {
     if (!depart || depart === id) { depart = id; centre = id; rendreModes(); } else traverser(depart, id);
   } else if (mode === 'croiser' && (!melange.size || !poste || !poste.ids.includes(id))) ajouterMelange(id, 1);
@@ -1193,11 +1343,13 @@ function cliquer(id) {
   else choisir(id);
 }
 function changerMode(m) {
+  fermerDossier();
   arreterPilote();
   const avant = mode;
   mode = m;
   if (m === 'carte') carte();
   else if (m === 'boules') montrerBoules();
+  else if (m === 'session') jouerSession();
   else if (m === 'derive') { if (centre) voyager(centre, true); else { revenirCarte(); rendreModes(); cadrer(); } }
   else if (m === 'traversee') { demande++; chemin = []; depart = centre || null; if (avant !== 'carte') { revenirCarte(); vise.d = Math.max(vise.d, D0); } choisi = null; $('panneau').hidden = true; rendreModes(); cadrer(); }
   else if (m === 'croiser') { if (!melange.size && centre) melange.set(centre, 1); croiser(); }
@@ -1223,6 +1375,8 @@ function lesBoules() {
 async function montrerBoules(approcher) {
   const moi = ++demandeBoules;
   arreterPilote();
+  if (!enRetour) fermerDossier();
+  marquerVue(); derniereVue = null;
   mode = 'boules'; choisi = null; poste = null; boule = null; fils = []; filsBut = 0;
   $('panneau').hidden = true; boules = []; etatBoules = 'Je compare les séries…';
   rendreModes(); creerNoms(); cadrer();
@@ -1304,9 +1458,10 @@ function tisser() {
   }
   filsForce = 0; filsBut = .62;
 }
-const largeurBoules = () => (L - (donneesVisibles() ? 560 : 0)) / H;   // entre les colonnes de données
+const largeurBoules = () => (L - (donneesVisibles() ? placeCol() + 310 : 0)) / H;   // entre les colonnes de données
 const hauteurBoules = () => Math.max(.3, (H - (L > 760 ? 76 : 112) - $('modes').offsetHeight - $('consigne').offsetHeight - 46) / H);   // entre la recherche et les boutons
 function voirBoules() {
+  marquerVue();
   tisser(); rendreModes();
   const etendue = c => Math.max(5, ...boules.map(b => Math.abs(b.centre[c]) + b.rayon + b.taille)), u = Math.tan(FOV / 2);
   Object.assign(vise, {x:0, y:0, z:0, a:Math.round(vise.a / 6.28319) * 6.28319, b:.12, d:borner(Math.max(etendue(1) / (u * .95 * hauteurBoules()), etendue(0) / (u * .96 * largeurBoules())) + 4, 12, 320)});
@@ -1315,6 +1470,7 @@ function voirBoules() {
 }
 /** On avance vers une boule. */
 function approcherBoule(b) {
+  marquerVue();
   boule = b;
   tisser(); rendreModes();
   const [x, y, z] = b.centre;
@@ -1383,15 +1539,17 @@ function consigneBoules() {
     <button class="p petit" data-a="boule-images">Voir ses images</button>${amis.length ? '<span class="ensemble">Va bien avec :</span>' + amis.map(p => `<button class="p petit" data-paire="${paires.indexOf(p)}">${esc(nomDe(p.a === boule.id ? p.b : p.a))}</button>`).join('') : ''}<button class="p petit" data-a="boule-recul">Toutes les boules</button>`;
 }
 /** Le curseur : la boule s'éclaire tout de suite, puis le réglage est enregistré. */
+let avanceAvant;   // l'avancement avant de toucher au curseur, pour ⌘Z
 function reglerAvance(v) {
   const b = boule;
   if (!b) return;
+  if (avanceAvant === undefined) avanceAvant = avanceDe(b);
   P.reglages[cleAvance(b)] = v;
   dernierGeste = performance.now();
   document.querySelector('#avance + output').value = v + ' %';
   eclairer(b);
   clearTimeout(minAvance);
-  minAvance = setTimeout(async () => { if (await enregistrer([{op:'reglage', cle:cleAvance(b), valeur:v}]) && nomsBoules) creerNoms(); }, 500);
+  minAvance = setTimeout(async () => { const avant = avanceAvant; avanceAvant = undefined; if (await enregistrer([{op:'reglage', cle:cleAvance(b), valeur:v}], `avancement de « ${b.nom} »`, [{op:'reglage', cle:cleAvance(b), valeur:avant}]) && nomsBoules) creerNoms(); }, 500);
 }
 
 // ═════════ Choisir plusieurs images et créer une série ═════════
@@ -1409,7 +1567,7 @@ function majChoix() {
   const n = choix.size, b = $('choix'), cerveau = !$('cerveau').hidden;
   b.hidden = !n;
   document.body.classList.toggle('avec-choix', !!n);
-  b.innerHTML = n ? `<span>${n} image${n > 1 ? 's' : ''} choisie${n > 1 ? 's' : ''}</span><button class="p petit plein" data-choix="serie">Créer une série</button><button class="p petit" data-choix="telecharger">Télécharger</button>` +
+  b.innerHTML = n ? `<span>${n} image${n > 1 ? 's' : ''} choisie${n > 1 ? 's' : ''}</span><button class="p petit plein" data-choix="session">Dans la session</button><button class="p petit" data-choix="serie">Créer une série</button><button class="p petit" data-choix="telecharger">Télécharger</button>` +
     (cerveau ? '' : '<button class="p petit" data-choix="cerveau">Dans le Cerveau</button>' + (n > 1 && n < 9 ? '<button class="p petit" data-choix="croiser">Croiser</button>' : '')) + '<button class="p petit" data-choix="vider">Effacer</button>' : '';
   if (cerveau) document.querySelectorAll('#noeuds .n.image').forEach(e => { const m = noeud(e.dataset.n); e.classList.toggle('pris', !!m && choix.has(m.ref)); });
   tVedettes = 0; majDonnees();
@@ -1418,7 +1576,7 @@ function choisirImages(ids, ajouter) {
   ids.filter(it).forEach(id => { if (!ajouter && choix.has(id)) choix.delete(id); else choix.add(id); });
   majChoix();
 }
-function viderChoix() { choix.clear(); majChoix(); }
+function viderChoix() { choix.clear(); majChoix(); if (dossierOuvert) document.querySelectorAll('[data-dimage]').forEach(b => b.setAttribute('aria-pressed', false)); }
 /** Nouvelle série, ou ajout à une série du même nom. On peut la ranger tout de suite dans la vente d'art. */
 async function creerSerie() {
   const l = [...choix].filter(it);
@@ -1432,10 +1590,11 @@ async function creerSerie() {
   const ops = (P.collections || []).some(c => c.id === 'series') ? [] : [{op:'collection', valeur:{id:'series', nom:'Séries', ids:[]}}];
   ops.push(deja ? {op:'collection-ids', id, ajouter:l} : {op:'collection', valeur:{id, nom:r.t, parent:'series', ids:l}});
   if (tiroir) { const v = l.filter(x => it(x).type === 'image' && !pf(x).vente); if (v.length) ops.push({op:'fiche', ids:v, champs:{vente:{tiroir}}}); }
-  if (!await enregistrer(ops)) return;
+  if (!await enregistrer(ops, `série « ${r.t} »`)) return;
   avis(deja ? `Ajouté à la série « ${deja.nom} »` : `Série « ${r.t} » créée`);
   viderChoix();
-  if ($('cerveau').hidden) montrerSerie(id);
+  // ⌘Z annule la série elle-même, pas seulement son affichage.
+  if ($('cerveau').hidden) { montrerSerie(id); poserVue(); if (faits.length) faits[faits.length - 1].t = performance.now(); }
 }
 // ═════════ Télécharger dans un dossier nommé ═════════
 /** Un nom proposé pour ce qu'on voit. Il est déjà sélectionné : il suffit d'écrire par-dessus. */
@@ -1443,6 +1602,7 @@ function nomDuLot() {
   if (mode === 'idee' && idee) return idee.q[0].toUpperCase() + idee.q.slice(1);
   if (mode === 'projet' && projet) return projet.nom;
   if (mode === 'boules' && paire) return paire.map(b => b.nom).join(' + ');
+  if (mode === 'session' && laSession()) return laSession().nom;
   if (mode === 'series') return (lesSeries().find(c => c.id === serie) || {nom:'Série'}).nom;
   if (mode === 'couleur') return 'Couleur ' + couleur.slice(1).toUpperCase();
   if (mode === 'etincelle' && etincelle) return etincelle.c[0].replace(/[.?!…]+$/, '').slice(0, 60);
@@ -1481,7 +1641,7 @@ async function telecharger(ids, defaut) {
     if (!parent) { parent = {id:egal(nomP, 'Séries') ? 'series' : egal(nomP, 'Dossiers') ? 'dossiers' : 'dossier-' + uid().slice(0, 13), nom:nomP}; ops.push({op:'collection', valeur:{...parent, ids:[]}}); }
     const deja = cols.find(c => c.parent === parent.id && egal(c.nom, nomD));
     ops.push(deja ? {op:'collection-ids', id:deja.id, ajouter:l} : {op:'collection', valeur:{id:'dossier-' + uid().slice(0, 13), nom:nomD, parent:parent.id, ids:l}});
-    if (await enregistrer(ops)) range = ` et dans Ghostview, dossier « ${parent.nom} »`;
+    if (await enregistrer(ops, `dossier « ${nomD} » dans Ghostview`)) range = ` et dans Ghostview, dossier « ${parent.nom} »`;
   }
   avis(`${t.message}${range}`);
   essayer(() => api('/action', {action:'ouvrir-resultat', tache:t.id}));
@@ -1491,10 +1651,17 @@ const LARGE = 1180;
 let donnees = null;   // null = automatique (visibles si la fenêtre est assez large)
 try { donnees = localStorage.getItem('ghostview.donnees'); } catch (e) {}
 const donneesVisibles = () => false;
-const lesProjets = () => Array.isArray(P.reglages.projets) ? P.reglages.projets : [], lesDiscussions = () => Array.isArray(P.reglages.discussions) ? P.reglages.discussions : [];
+/** Les projets liés à tes images. Leur nom, leur statut et leur axe suivent Notion dès qu'il est relié. */
+const vifs = new Map(), netId = id => String(id || '').replace(/-/g, '').toLowerCase();
+function lesProjets() {
+  const l = Array.isArray(P.reglages.projets) ? P.reglages.projets : [];
+  for (const p of l) { const v = vifs.get(netId(p.id)); if (v) { p.ancien = p.ancien || p.nom; for (const k of ['nom', 'statut', 'axe', 'type']) if (v[k]) p[k] = v[k]; } }
+  return l;
+}
+const lesDiscussions = () => Array.isArray(P.reglages.discussions) ? P.reglages.discussions : [];
 /** Les images d'un projet : ses dossiers, et une collection qui porte son nom. */
 function deProjet(p) {
-  const n = lesProjets().indexOf(p), s = new Set((P.collections || []).filter(c => c.nom.toLowerCase() === p.nom.toLowerCase()).flatMap(c => c.ids || []));
+  const n = lesProjets().indexOf(p), s = new Set((P.collections || []).filter(c => [p.nom, p.ancien].some(m => m && c.nom.toLowerCase() === m.toLowerCase())).flatMap(c => c.ids || []));
   return I.filter((x, i) => x && libre(i) && (x.pj.includes(n) || s.has(x.id))).map(x => x.id);
 }
 function montrerProjet(id) {
@@ -1513,7 +1680,7 @@ function montrerProjet(id) {
 /** Ce que les données décrivent : ta sélection, sinon ce qui est devant toi, sinon tout l'univers. */
 function contexte() {
   if (choix.size) return ['Ta sélection', [...choix]];
-  if (poste) return [mode === 'boules' && paire ? paire.map(b => b.nom).join(' + ') : mode === 'series' && serie ? (lesSeries().find(c => c.id === serie) || {}).nom || 'Série' : mode === 'projet' && projet ? projet.nom : mode === 'couleur' ? 'Cette couleur' : mode === 'idee' && idee ? idee.q : mode === 'traversee' ? 'Cette traversée' : 'Autour de cette image', poste.ids];
+  if (poste) return [mode === 'session' && laSession() ? laSession().nom : mode === 'accord' ? 'Images accordées' : mode === 'boules' && paire ? paire.map(b => b.nom).join(' + ') : mode === 'series' && serie ? (lesSeries().find(c => c.id === serie) || {}).nom || 'Série' : mode === 'projet' && projet ? projet.nom : mode === 'couleur' ? 'Cette couleur' : mode === 'idee' && idee ? idee.q : mode === 'traversee' ? 'Cette traversée' : 'Autour de cette image', poste.ids];
   return ['Tout l’univers', null];
 }
 /** Ce qu'on peut faire de ces images : [nom, pourquoi, images concernées]. */
@@ -1534,7 +1701,7 @@ function pistesHTML(ids, titreP) {
   const l = pistes(ids);
   return l.length ? `<span class="k">${titreP}</span><ul class="lignes">${l.map(([n, t, m], i) => `<li><button data-piste="${i}" title="Choisir les images concernées"><b>${n}</b><span>${t}</span></button></li>`).join('')}</ul>` : '';
 }
-let minDonnees, cleDonnees = '', totalUnivers = null;
+let minDonnees, cleDonnees = '', totalUnivers = null, totalDe = null;
 const majDonnees = () => { clearTimeout(minDonnees); minDonnees = setTimeout(rendreDonnees, 50); };
 function rendreDonnees() {
   const g = $('gauche'), d = $('droite'), voir = donneesVisibles() && pret3d && $('cerveau').hidden;
@@ -1547,24 +1714,27 @@ function rendreDonnees() {
   const X = (liste ? ids.map(it) : I).filter(Boolean), n = X.length;
   // Tout l'univers ne change pas : on ne le recompte pas à chaque fois.
   const parListe = (cle, objets) => objets.map((o, k) => [o, X.filter(x => x[cle].includes(k))]).filter(a => a[1].length).sort((a, b) => b[1].length - a[1].length);
-  const pj = !liste && totalUnivers ? totalUnivers : parListe('pj', lesProjets());
-  if (!liste) totalUnivers = pj;
+  const tousP = lesProjets(), pj = !liste && totalUnivers && totalDe === tousP ? totalUnivers : parListe('pj', tousP);
+  if (!liste) { totalUnivers = pj; totalDe = tousP; }
   const dedans = new Set(pj.map(a => a[0].id));
   // Une discussion est liée par ses dossiers, ou par un projet présent.
-  const dj = lesDiscussions().map((o, k) => [o, liste && X.some(x => x.dj.includes(k)), (o.projets || []).some(p => dedans.has(p))]).filter(a => !liste || a[1] || a[2])
-    .sort((a, b) => b[1] - a[1] || String(b[0].date).localeCompare(String(a[0].date))).slice(0, 5);
+  const dj = !liste ? [] : lesDiscussions().map((o, k) => [o, X.some(x => x.dj.includes(k)), (o.projets || []).some(p => dedans.has(p))]).filter(a => a[1] || a[2])
+    .sort((a, b) => b[1] - a[1] || String(b[0].date).localeCompare(String(a[0].date))).slice(0, 5).map(a => a[0]);
   const axes = new Map();
   pj.forEach(([p, l]) => { const a = p.axe || 'Sans axe'; if (!axes.has(a)) axes.set(a, []); axes.get(a).push([p, l]); });
-  const video = X.filter(x => x.type === 'video').length, detour = X.filter(x => /_ts?\.png$/.test(x.mini)).length, jour = t => { const q = new Date(t); return isNaN(q) ? '' : q.toLocaleDateString('fr-BE', {day:'numeric', month:'short'}); };
+  const video = X.filter(x => x.type === 'video').length, detour = X.filter(x => /_ts?\.png$/.test(x.mini)).length, c = $('g-corps'), tenu = c.contains(document.activeElement) && document.activeElement.dataset.f;
   const coul = liste ? couleursDe(X) : [];
   const k = nomC + '|' + ids.join();
-  g.classList.toggle('neuf', k !== cleDonnees); d.classList.toggle('neuf', k !== cleDonnees);
+  c.classList.toggle('neuf', k !== cleDonnees); d.classList.toggle('neuf', k !== cleDonnees);
   const premier = k !== cleDonnees; cleDonnees = k;
-  g.innerHTML = `<span class="k">Écosystème</span><div class="grand">${nf(n)}</div><p class="ctx">${esc(nomC)}<br>${nf(n - video)} images, ${nf(video)} vidéos${detour ? `, ${nf(detour)} détourées` : ''}</p>${palette(coul)}` +
-    (axes.size ? [...axes].map(([a, l]) => `<span class="k">${esc(a)}</span><ul class="lignes">${l.map(([p, m]) => `<li><button data-projet="${esc(p.id)}" aria-pressed="${mode === 'projet' && projet === p}"><b>${esc(p.nom)}</b><em>${nf(m.length)}</em><i style="--v:${Math.max(.02, m.length / Math.max(1, n)).toFixed(3)}"></i></button></li>`).join('')}</ul>`).join('') : `<span class="k">Projets</span><p class="ctx">Aucun projet lié. Mets ces images dans une collection qui porte le nom d’un projet.</p>`) +
-    (dj.length ? `<span class="k">Discussions avec Claude</span><ul class="lignes">${dj.map(([o]) => `<li><a href="${/^claude:\/\/claude\.ai\//.test(o.lien || '') ? esc(o.lien) : '#'}" data-disc="${lesDiscussions().indexOf(o)}"><b>${esc(o.titre)}</b><em>${jour(o.date)}</em><span>${esc((o.projets || []).map(id => (lesProjets().find(p => p.id === id) || {}).nom).filter(Boolean).join(', ') || o.sujet || '')}</span></a></li>`).join('')}</ul>` : '') + musiqueHTML();
+  // Le projet dont on parle : celui qu'on regarde, ou celui de la plupart des images devant nous.
+  const pc = projetCourant() || (liste && pj.length && pj[0][1].length >= n * .6 ? pj[0][0] : null);
+  c.innerHTML = `<span class="k">Écosystème</span><div class="grand">${nf(n)}</div><p class="ctx">${esc(nomC)}<br>${nf(n - video)} images, ${nf(video)} vidéos${detour ? `, ${nf(detour)} détourées` : ''}</p>${palette(coul)}` +
+    (liste || pc ? liesHTML(pc, dj) : '') + projetsHTML(axes, n, liste) + dossiersHTML() + claudeHTML() + notionHTML() + pagesClaudeHTML();
+  if (tenu) { const e = c.querySelector(`[data-f="${CSS.escape(tenu)}"]`); if (e) e.focus({preventScroll:true}); }
   if (!d.hidden) d.innerHTML = pistesHTML(ids, 'Ce qu’on peut en faire') + '<p class="ctx">Clique sur une piste pour choisir les images concernées. Ensuite, crée ta série.</p>';
-  if (premier) { g.scrollTop = 0; d.scrollTop = 0; }
+  if (premier) { c.scrollTop = 0; d.scrollTop = 0; }
+  finColonne();
 }
 /** Les couleurs les plus présentes dans ces images. */
 function couleursDe(X) {
@@ -1591,17 +1761,11 @@ document.addEventListener('pointerover', e => {
   else { const k = lesProjets().findIndex(p => p.id === b.dataset.projet); relies = new Set(ids.filter(id => it(id).pj.includes(k))); }
 });
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-coul],[data-projet],[data-piste],[data-musique],[data-inspi],#b-donnees,#b-musique');
+  const b = e.target.closest('[data-coul],[data-projet],[data-piste],[data-musique],[data-inspi],#b-donnees');
   if (!b) return;
-  if (b.id === 'b-musique') {
-    if (L <= 760) { avis('Le bloc Musique s’affiche sur un écran plus large'); return; }
-    if (!donneesVisibles()) basculerDonnees();
-    const m = $('bloc-musique');
-    if (m) $('gauche').scrollTo({top:m.offsetTop - $('gauche').firstElementChild.offsetTop, behavior:CALME ? 'auto' : 'smooth'});
-  }
-  else if (b.id === 'b-donnees') basculerDonnees();
+  if (b.id === 'b-donnees') { if (L <= 760) allerA(); else basculerDonnees(); }
   else if (b.dataset.coul) memeCouleur(b.dataset.coul);
-  else if (b.dataset.projet) montrerProjet(b.dataset.projet);
+  else if (b.dataset.projet) ouvrirDossier('p:' + b.dataset.projet);
   else if (b.dataset.musique) musique(b.dataset.musique);
   else if (b.dataset.inspi) essayer(async () => { await api('/action', {action:'musique', ordre:'piste', id:b.dataset.inspi}); setTimeout(suivreMusique, 900); });
   else if (b.dataset.piste) {
@@ -1609,6 +1773,276 @@ document.addEventListener('click', e => {
     if (p) { choix.clear(); choisirImages(p[2], true); }
   }
 });
+
+// ═════════ Pilotage : projets, Notion et Claude, en direct ═════════
+// Claude : la liste de l'app, relue sur ce Mac. Notion : l'accès officiel en lecture seule, si tu l'as relié.
+const lireChoix = (cle, sinon) => { try { const v = JSON.parse(localStorage.getItem(cle)); return v === null ? sinon : v; } catch (e) { return sinon; } };
+const garderChoix = (cle, v) => { try { localStorage.setItem(cle, JSON.stringify(v)); } catch (e) {} };
+let pil = {claude:[], notion:{etat:'depart', nb:0, v:-1, pages:[], projets:[]}}, pilHors = false, signePil = '', minPil;
+let colonne = +lireChoix('ghostview.colonne', 270) || 270, discret = lireChoix('ghostview.discret', false) === true;
+const plis = new Set([].concat(lireChoix('ghostview.plis', ['pages'])));   // sections repliées
+const deplie = new Set();                                                  // branches et listes ouvertes
+const COL_MIN = 210, COL_MAX = 480, PEU = 6;
+const largeurCol = () => Math.round(borner(colonne, COL_MIN, Math.max(COL_MIN, Math.min(COL_MAX, L * .34)))), placeCol = () => largeurCol() + 14;
+let nPar = new Map(), nEnf = new Map(), nRacines = [], nAutres = [];   // l'arbre de Notion
+const sansAccent = s => String(s || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+/** Un nom réduit à ses mots, sans accents ni pluriels, pour reconnaître un projet dans un titre. */
+const enMots = s => ' ' + sansAccent(s).split(/[^a-z0-9]+/).filter(Boolean).map(m => m.length > 3 ? m.replace(/s$/, '') : m).join(' ') + ' ';
+const lienNotion = u => /^https:\/\/([a-z0-9-]+\.)*notion\.(so|com)\//i.test(u || '') ? u : '';
+const lienClaude = s => 'claude://claude.ai/epitaxy/' + s.id;
+
+async function suivrePilotage() {
+  return;
+  clearTimeout(minPil);
+  if (document.hidden) return;
+  try {
+    const r = await api('/pilotage?v=' + pil.notion.v);
+    const n = {...pil.notion, erreur:'', ...r.notion};
+    if (r.notion.pages) {
+      rangerNotion(n);
+    }
+    pil = {claude:r.claude, notion:n}; pilHors = false;
+  } catch (e) { pilHors = true; }
+  const n = pil.notion, s = JSON.stringify([pilHors, pil.claude, n.etat, n.v, n.nb, n.erreur, n.partiel]);
+  if (s !== signePil) { signePil = s; if (donneesVisibles() && pret3d) redessinerDonnees(); }
+  else { const e = $('n-maj'); if (e) e.textContent = majNotion(); }
+  clearTimeout(minPil);
+  minPil = setTimeout(suivrePilotage, n.etat === 'lecture' ? 1500 : 15000);
+}
+/** Range les pages Notion en arbre : chaque page sous sa page ou sa base. */
+function rangerNotion(n) {
+  nPar = new Map(n.pages.map(x => [x.id, x])); nEnf = new Map(); nRacines = []; nAutres = [];
+  for (const x of n.pages) {
+    if (x.p && x.p !== x.id && nPar.has(x.p)) { if (!nEnf.has(x.p)) nEnf.set(x.p, []); nEnf.get(x.p).push(x.id); }
+    else if (x.racine) nRacines.push(x.id);
+    else nAutres.push(x.id);
+  }
+  // Une page partagée sans sa page parente devient une racine si elle contient d'autres pages.
+  nRacines.push(...nAutres.filter(id => nEnf.has(id))); nAutres = nAutres.filter(id => !nEnf.has(id));
+  const trier = l => l.sort((a, b) => nPar.get(a).t.localeCompare(nPar.get(b).t, 'fr', {numeric:true}));
+  [nRacines, nAutres, ...nEnf.values()].forEach(trier);
+  vifs.clear();
+  (n.projets || []).forEach(p => vifs.set(p.id, p));
+}
+function quand(t) {
+  const d = new Date(t), min = (Date.now() - d) / 60000;
+  if (!t || isNaN(d)) return '';
+  if (min < 2) return 'maintenant';
+  if (min < 60) return Math.round(min) + ' min';
+  return d.toDateString() === new Date().toDateString() ? d.toLocaleTimeString('fr-BE', {hour:'2-digit', minute:'2-digit'}) : d.toLocaleDateString('fr-BE', {day:'numeric', month:'short'});
+}
+const majNotion = () => { const n = pil.notion, q = quand(n.maj); return `${nf(n.nb)} pages${n.lit && !n.maj ? ', lecture en cours' : q ? ' · à jour ' + (q === 'maintenant' ? 'maintenant' : /min$/.test(q) ? 'il y a ' + q : 'à ' + q) : ''}`; };
+
+// ── Ce que la colonne affiche ──
+const section = (cle, titreS, nb, corps) => `<section class="sec"><button class="sec-t" data-plier="${cle}" data-f="s:${cle}" aria-expanded="${!plis.has(cle)}"><span class="k">${esc(titreS)}</span><em>${nb}</em></button>${plis.has(cle) ? '' : corps}</section>`;
+const toutVoir = (cle, l) => l.length > PEU ? `<div class="cmd"><button class="p petit" data-tout="${cle}" data-f="t:${cle}">${deplie.has(cle) ? 'En voir moins' : `Tout voir (${nf(l.length)})`}</button></div>` : '';
+const lienHors = 'target="_blank" rel="noopener noreferrer"';
+/** Le projet qu'on regarde : en mode projet, ou la boule devant nous. */
+const projetCourant = () => mode === 'projet' && projet ? projet : mode === 'boules' && boule && !poste ? lesProjets().find(p => p.id === boule.id) || null : null;
+const notesClaude = () => new Map(lesDiscussions().map((o, k) => [String(o.lien || '').split('/').pop(), [o, k]]));
+function ligneClaude(s, notes) {
+  const [o, k] = notes.get(s.id) || [null, -1], noms = o ? (o.projets || []).map(id => (lesProjets().find(p => p.id === id) || {}).nom).filter(Boolean).join(', ') || o.sujet : '';
+  return `<li><a href="${esc(lienClaude(s))}" data-f="c:${esc(s.id)}"${k < 0 ? '' : ` data-disc="${k}"`} title="Ouvrir dans Claude"><b>${esc(s.t || 'Sans titre')}</b><em>${quand(s.date)}</em><span>${esc([noms || s.dossier || 'Sans dossier', s.archive ? 'archivée' : ''].filter(Boolean).join(' · '))}</span></a></li>`;
+}
+const ligneNotion = x => `<li><a href="${esc(lienNotion(x.u))}" ${lienHors} data-f="r:${x.id}" title="Ouvrir dans Notion"><b>${esc(x.t)}</b><em>${quand(x.m)}</em>${nPar.has(x.p) ? `<span>${esc(nPar.get(x.p).t)}</span>` : ''}</a></li>`;
+const recentes = () => [...pil.notion.pages].sort((a, b) => b.m.localeCompare(a.m));
+
+/** Les discussions et les pages Notion du projet dont on parle. */
+function liesHTML(p, dj) {
+  if (discret) return '';
+  const notes = notesClaude(), ids = new Set(dj.map(o => String(o.lien || '').split('/').pop())), lies = p ? liesA(p) : {pages:[], disc:[]};
+  const disc = pil.claude.filter(s => ids.has(s.id) || lies.disc.includes(s)).slice(0, PEU), adresse = p && lienNotion(p.notion);
+  if (!disc.length && !lies.pages.length && !adresse) return '';
+  return section('lies', p ? 'Autour de ' + p.nom : 'Autour de ces images', nf(disc.length + lies.pages.length),
+    (adresse ? `<div class="cmd"><a class="p petit" href="${esc(adresse)}" ${lienHors}>Ouvrir le projet dans Notion</a></div>` : '') +
+    (disc.length ? `<span class="axe">Discussions Claude</span><ul class="lignes">${disc.map(s => ligneClaude(s, notes)).join('')}</ul>` : '') +
+    (lies.pages.length ? `<span class="axe">Pages Notion</span><ul class="lignes">${(deplie.has('lies') ? lies.pages.slice(0, 80) : lies.pages.slice(0, PEU)).map(ligneNotion).join('')}</ul>${toutVoir('lies', lies.pages.slice(0, 80))}` : ''));
+}
+function liesA(p) {
+  const id = netId(p.id), noms = [p.nom, p.ancien].filter(Boolean).flatMap(s => s.split(/\s[—–-]\s/)).map(enMots).filter(m => m.trim().length > 4);
+  const parle = s => { const m = enMots(s); return noms.some(x => m.includes(x)); };
+  const sous = x => { for (let y = x, k = 0; y && k < 14; k++) { if (y.p === id) return true; y = nPar.get(y.p); } return false; };
+  const notes = notesClaude();
+  return {pages:recentes().filter(x => x.id !== id && (sous(x) || parle(x.t))), disc:pil.claude.filter(s => parle(s.t) || ((notes.get(s.id) || [{}])[0].projets || []).includes(p.id))};
+}
+function projetsHTML(axes, n, liste) {
+  const vers = (u, nom) => lienNotion(u) && !discret ? `<a class="vers" href="${esc(u)}" ${lienHors} title="Ouvrir dans Notion" aria-label="Ouvrir ${esc(nom)} dans Notion">↗</a>` : '';
+  let nb = 0;
+  let h = [...axes].map(([a, l]) => `<span class="axe">${esc(a)}</span><ul class="lignes">${l.map(([p, m]) => { nb++; return `<li>${vers(p.notion, p.nom)}<button data-projet="${esc(p.id)}" data-f="p:${esc(p.id)}" aria-pressed="${mode === 'projet' && projet === p}"><b>${esc(p.nom)}</b><em>${nf(m.length)}</em>${p.statut ? `<span>${esc(p.statut)}</span>` : ''}<i style="--v:${Math.max(.02, m.length / Math.max(1, n)).toFixed(3)}"></i></button></li>`; }).join('')}</ul>`).join('');
+  if (!liste && !discret) {
+    // Les projets en cours qui n'ont pas encore d'images : ceux de Ghostview, et ceux que Notion connaît en plus.
+    const avec = new Set([...axes.values()].flat().map(([p]) => p.id)), connus = new Set(lesProjets().map(p => netId(p.id)));
+    const sans = [...lesProjets().filter(p => !avec.has(p.id)).map(p => ({nom:p.nom, statut:p.statut, u:p.notion})), ...(pil.notion.projets || []).filter(p => !connus.has(p.id) && /^(en cours|actif)$/i.test(p.statut))].filter(p => lienNotion(p.u));
+    nb += sans.length;
+    if (sans.length) h += `<span class="axe">Sans images pour le moment</span><ul class="lignes">${sans.map(p => `<li><a href="${esc(p.u)}" ${lienHors} data-f="q:${esc(p.u)}" title="Ouvrir dans Notion"><b>${esc(p.nom)}</b><em>↗</em>${p.statut ? `<span>${esc(p.statut)}</span>` : ''}</a></li>`).join('')}</ul>`;
+  }
+  return section('projets', 'Projets', nb || '', h || '<p class="ctx">Aucun projet lié. Mets ces images dans une collection qui porte le nom d’un projet.</p>');
+}
+function claudeHTML() {
+  if (discret) return '';
+  const l = pil.claude, notes = notesClaude(), actives = l.filter(s => !s.archive), tout = deplie.has('claude');
+  let h = '';
+  if (!l.length) h = `<p class="ctx">${pilHors ? 'Ghostview ne répond pas pour le moment.' : pil.notion.etat === 'depart' ? 'Lecture…' : 'Aucune discussion trouvée dans l’app Claude de ce Mac.'}</p>`;
+  else if (!tout) h = `<ul class="lignes">${(actives.length ? actives : l).slice(0, PEU).map(s => ligneClaude(s, notes)).join('')}</ul>`;
+  else {
+    // Toutes, rangées par projet Claude : le dossier où la discussion travaille.
+    const par = new Map();
+    l.forEach(s => { const d = s.dossier || 'Sans dossier'; if (!par.has(d)) par.set(d, []); par.get(d).push(s); });
+    h = [...par].map(([d, m]) => `<span class="axe">${esc(d)} · ${m.length}</span><ul class="lignes">${m.map(s => ligneClaude(s, notes)).join('')}</ul>`).join('');
+  }
+  return section('claude', 'Claude', l.length ? nf(l.length) : '', h + toutVoir('claude', l) + `<div class="cmd"><a class="p petit" href="https://claude.ai/projects" ${lienHors}>Projets sur claude.ai ↗</a></div>`);
+}
+function pagesClaudeHTML() {
+  const l = pagesClaude();
+  if (discret || !l.length) return '';
+  return section('pages', 'Pages créées avec Claude', nf(l.length), `<ul class="lignes">${(deplie.has('pages') ? l : l.slice(0, PEU)).map(x => `<li><a href="${esc(x.u)}" ${lienHors} data-f="g:${esc(x.u)}"><b>${esc(x.t)}</b><em>${quand(x.date)}</em></a></li>`).join('')}</ul>${toutVoir('pages', l)}`);
+}
+/** Chaque page une seule fois, avec sa dernière date. */
+function pagesClaude() {
+  const par = new Map();
+  for (const x of pil.claude.flatMap(s => s.pages || [])) if (/^https:\/\/claude\.ai\//.test(x.u) && (!par.has(x.u) || par.get(x.u).date < x.date)) par.set(x.u, x);
+  return [...par.values()].sort((a, b) => b.date - a.date);
+}
+const branche = (ids, niveau = 0) => `<ul class="arbre">${ids.slice(0, 80).map(id => {
+  const x = nPar.get(id), e = niveau < 14 ? nEnf.get(id) || [] : [], o = deplie.has('n:' + id);
+  return `<li><div class="ar${x.base ? ' base' : ''}">${e.length ? `<button class="ch" data-branche="${id}" data-f="b:${id}" aria-expanded="${o}" aria-label="${o ? 'Replier' : 'Déplier'} ${esc(x.t)}"></button>` : '<i></i>'}<a href="${esc(lienNotion(x.u))}" ${lienHors} data-f="n:${id}" title="Ouvrir dans Notion">${esc(x.t)}</a>${e.length ? `<em>${nf(e.length)}</em>` : ''}</div>${o && e.length ? branche(e, niveau + 1) : ''}</li>`;
+}).join('')}${ids.length > 80 ? `<li class="ctx">Et ${nf(ids.length - 80)} autres : cherche-les avec ⌘K</li>` : ''}</ul>`;
+function notionHTML() {
+  if (discret) return '<p class="ctx">Mode discret : les titres Notion et Claude sont cachés.</p>';
+  const n = pil.notion, relier = t => `<div class="cmd"><button class="p petit plein" data-pilote="relier" data-f="pilote">${t}</button></div>`, oublier = '<button class="p petit" data-pilote="oublier" data-f="oublier">Déconnecter</button>';
+  let h;
+  if (pilHors && !n.nb) h = '<p class="ctx souci">Ghostview ne répond pas pour le moment.</p>';
+  else if (n.etat === 'depart') h = '<p class="ctx">Lecture…</p>';
+  else if (n.etat === 'absent') h = '<p class="ctx">Relie ton Notion en lecture seule : toutes les pages que tu partages apparaîtront ici et se mettront à jour toutes seules.</p>' + relier('Relier Notion');
+  else if (n.etat === 'refus') h = `<p class="ctx souci">${esc(n.erreur)}</p>` + relier('Relier à nouveau') + `<div class="cmd">${oublier}</div>`;
+  else if (n.etat === 'erreur') h = `<p class="ctx souci">${esc(n.erreur)}</p><div class="cmd"><button class="p petit" data-pilote="actualiser" data-f="actu">Réessayer</button>${oublier}</div>`;
+  else {
+    const r = recentes().slice(0, PEU);
+    h = `<p class="ctx" id="n-maj">${esc(majNotion())}</p>` + (n.erreur ? `<p class="ctx souci">${esc(n.erreur)}. Voici la dernière liste reçue.</p>` : '') +
+      (n.etat === 'pret' && !n.nb ? '<p class="ctx souci">Aucune page partagée. Dans ta connexion Notion, ouvre « Content access », puis « Edit access », et choisis tes pages.</p>' : '') +
+      (n.partiel ? '<p class="ctx">Notion n’a pas donné toute la liste. Il peut manquer des pages anciennes.</p>' : '') +
+      (r.length ? `<span class="axe">Modifiées récemment</span><ul class="lignes">${r.map(ligneNotion).join('')}</ul>` : '') +
+      (nRacines.length ? `<span class="axe">Tout Notion</span>${branche(nRacines)}` : '') +
+      (nAutres.length ? `<div class="cmd"><button class="p petit" data-tout="autres" data-f="t:autres">${deplie.has('autres') ? 'Cacher les autres pages' : `Autres pages (${nf(nAutres.length)})`}</button></div>${deplie.has('autres') ? branche(nAutres) : ''}` : '') +
+      `<div class="cmd"><button class="p petit" data-pilote="actualiser" data-f="actu">Actualiser</button>${oublier}</div>`;
+  }
+  return section('notion', 'Notion', n.nb ? nf(n.nb) : '', h);
+}
+async function relierNotion(message = '') {
+  return;
+  const r = await fenetre('Relier Notion', `<ol><li>Ouvre <a href="https://app.notion.com/developers/connections" ${lienHors}>les connexions de Notion ↗</a>. Dans <b>Developer connections</b>, clique sur <b>New connection</b>, nomme-la Ghostview et choisis <b>API token</b>. Il faut être propriétaire de l’espace.</li>
+    <li>Dans <b>Configuration</b>, garde seulement <b>la lecture du contenu</b> (Read content). Enlève la modification et l’ajout.</li><li>Dans <b>Content access</b>, clique sur <b>Edit access</b> et choisis tes pages principales. Leurs sous-pages suivent. Ce que tu ne choisis pas n’apparaîtra jamais ici.</li>
+    <li>Dans <b>Configuration</b>, copie le <b>API token</b> et colle-le ici.</li></ol>${message ? `<p class="ctx souci" role="alert">${esc(message)}</p>` : ''}<label><span class="cache">Clé Notion</span><input type="password" name="cle" autocomplete="off" spellcheck="false" placeholder="Colle ta clé Notion ici"></label>
+    <p class="sous">La clé reste dans le trousseau de ton Mac. Ghostview lit les titres pour ce menu et les garde seulement en mémoire. Il ne change jamais rien dans Notion.</p>`, [['ok', 'Relier']], d => d.querySelector('input').focus());
+  if (!r) return;
+  if (!(r.champs.cle || '').trim()) { relierNotion('Notion n’est pas encore relié : colle d’abord ta clé ici.'); return; }
+  avis('Vérification auprès de Notion…');
+  try { await api('/pilotage/notion', {cle:r.champs.cle}); avis('Notion est relié : lecture de tes pages…'); }
+  catch (e) { relierNotion(e.message); return; }
+  pil.notion = {...pil.notion, etat:'lecture', v:-1}; deplie.clear();
+  suivrePilotage();
+}
+async function piloter(a) {
+  if (a === 'relier') { relierNotion(); return; }
+  if (a === 'actualiser') { if (await essayer(() => api('/pilotage/actualiser', {}))) { avis('Relecture de Notion…'); await suivrePilotage(); setTimeout(suivrePilotage, 2500); } return; }
+  const r = await fenetre('Déconnecter Notion ?', '<p>Ghostview efface la clé de ton trousseau et oublie les titres. Rien ne change dans Notion. Pour annuler aussi l’accès, supprime la connexion dans Notion.</p>', [['ok', 'Déconnecter']]);
+  if (r && await essayer(() => api('/pilotage/notion', {oublier:true}))) {
+    vifs.clear(); pil.notion = {etat:'absent', nb:0, v:-1, pages:[], projets:[]}; rangerNotion(pil.notion);
+    // Les projets retrouvent le nom et le statut gardés dans Ghostview.
+    const p = await api('/perso').catch(() => null);
+    if (p) P = {...P, ...p};
+    avis('Notion est déconnecté'); signePil = ''; suivrePilotage();
+  }
+}
+/** Un fondu en bas de la colonne quand il reste des choses à voir. */
+const finColonne = () => { const c = $('g-corps'); c.classList.toggle('suite', c.scrollHeight - c.scrollTop - c.clientHeight > (c.classList.contains('suite') ? 60 : 34)); };
+$('g-corps').addEventListener('scroll', finColonne, {passive:true});
+new ResizeObserver(finColonne).observe($('g-corps'));
+function majDiscret() { $('b-discret').setAttribute('aria-pressed', discret); $('b-discret').textContent = discret ? 'Afficher' : 'Discret'; }
+majDiscret();
+document.addEventListener('click', e => {
+  const b = e.target.closest('#gauche :is([data-plier],[data-tout],[data-branche],[data-pilote]),#b-aller,#b-discret');
+  if (!b) return;
+  const d = b.dataset, changer = (s, k) => { if (!s.delete(k)) s.add(k); };
+  if (b.id === 'b-aller') { allerA(); return; }
+  if (d.pilote) { piloter(d.pilote); return; }
+  if (b.id === 'b-discret') { discret = !discret; garderChoix('ghostview.discret', discret); majDiscret(); }
+  else if (d.plier) { changer(plis, d.plier); garderChoix('ghostview.plis', [...plis]); }
+  else changer(deplie, d.tout || 'n:' + d.branche);
+  redessinerDonnees();
+});
+// La largeur : on tire la poignée, ou on utilise les flèches.
+function elargir(v, garder) { colonne = borner(v, COL_MIN, COL_MAX); cadrer(); finColonne(); if (garder) garderChoix('ghostview.colonne', colonne); }
+let tirage = null;
+$('g-poignee').addEventListener('pointerdown', e => { if (e.button) return; e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId); tirage = [e.clientX, largeurCol()]; e.currentTarget.classList.add('tient'); });
+$('g-poignee').addEventListener('pointermove', e => { if (tirage) elargir(tirage[1] + e.clientX - tirage[0]); });
+for (const t of ['pointerup', 'pointercancel']) $('g-poignee').addEventListener(t, e => { if (!tirage) return; tirage = null; e.currentTarget.classList.remove('tient'); elargir(largeurCol(), true); });
+$('g-poignee').addEventListener('dblclick', () => elargir(270, true));
+$('g-poignee').addEventListener('keydown', e => {
+  const v = {ArrowLeft:largeurCol() - 20, ArrowRight:largeurCol() + 20, Home:270}[e.key];
+  if (v) { e.preventDefault(); e.stopPropagation(); elargir(v, true); }
+});
+
+// ── Aller à… (⌘K) : tout retrouver en quelques lettres ──
+function ouvrirLien(u) {
+  const a = document.createElement('a');
+  a.href = u;
+  if (/^https:/.test(u)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+  document.body.append(a); a.click(); a.remove();
+}
+function destinations() {
+  const l = [], vue = f => () => { if (!$('cerveau').hidden) actionCerveau('fermer'); f(); };
+  if (!discret) pil.claude.filter(s => !s.archive).slice(0, 5).forEach(s => l.push({t:s.t || 'Sans titre', g:'Claude', s:s.dossier, f:() => ouvrirLien(lienClaude(s)), id:'c' + s.id}));
+  lesProjets().forEach(p => { const nb = deProjet(p).length; if (nb) l.push({t:p.nom, g:'Projet', s:[p.statut, nf(nb) + ' visuels'].filter(Boolean).join(' · '), f:vue(() => ouvrirDossier('p:' + p.id))}); });
+  lesSeries().forEach(c => l.push({t:c.nom, g:'Série', s:nf((c.ids || []).filter(it).length) + ' visuels', f:vue(() => montrerSerie(c.id))}));
+  (P.collections || []).filter(c => !['series', 'sessions', 'dossiers'].includes(c.id) && c.parent !== 'series').forEach(c => l.push({t:c.nom, g:c.parent === 'sessions' ? 'Session' : 'Dossier', s:nf((c.ids || []).filter(it).length) + ' visuels', f:() => ouvrirDossier('c:' + c.id)}));
+  [['Vider le journal et revenir à la base', viderJournal], ['Nouvelle session', nouvelleSession], ['Vidéos seulement', () => changerGenre('video')], ['Images accordées à la musique', accorder]].forEach(([t, f]) => l.push({t, g:'Commande', s:'', f}));
+  appsMac.forEach(a => l.push({t:a.nom, g:'App', s:a.ouverte ? 'ouverte' : '', f:() => essayer(() => api('/bureau/app', {id:a.id}))}));
+  document.querySelectorAll('#modes [data-mode]').forEach(b => l.push({t:b.textContent, g:'Vue', s:'', f:vue(() => changerMode(b.dataset.mode))}));
+  l.push({t:'Cerveau', g:'Vue', s:'', f:() => { if ($('cerveau').hidden) ouvrirCerveau(); }});
+  if (!discret) {
+    const deja = new Set(l.map(x => x.id).filter(Boolean));
+    pil.claude.filter(s => !deja.has('c' + s.id)).forEach(s => l.push({t:s.t || 'Sans titre', g:'Claude', s:[s.dossier, s.archive ? 'archivée' : ''].filter(Boolean).join(' · '), f:() => ouvrirLien(lienClaude(s))}));
+    pagesClaude().forEach(x => l.push({t:x.t, g:'Page Claude', s:'', f:() => ouvrirLien(x.u)}));
+    recentes().filter(x => lienNotion(x.u)).forEach(x => l.push({t:x.t, g:x.base ? 'Base Notion' : 'Notion', s:(nPar.get(x.p) || {}).t || '', f:() => ouvrirLien(x.u)}));
+  }
+  return l.map(x => ({...x, n:sansAccent(x.t), tout:sansAccent([x.t, x.g, x.s].join(' '))}));
+}
+function allerA() {
+  return;
+  if (document.querySelector('dialog[open]')) return;
+  const d = document.createElement('dialog'), tout = destinations();
+  d.className = 'aller'; d.setAttribute('aria-label', 'Aller à');
+  d.innerHTML = '<input type="search" aria-label="Aller à" placeholder="Un projet, une page Notion, une discussion Claude…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="a-liste" aria-autocomplete="list"><ul id="a-liste" role="listbox" aria-label="Résultats"></ul>';
+  const q = d.querySelector('input'), ul = d.querySelector('ul');
+  let l = [], n = 0;
+  const viser1 = v => {
+    n = l.length ? (v + l.length) % l.length : 0;
+    [...ul.children].forEach((e, i) => { if (e.id) e.setAttribute('aria-selected', i === n); });
+    const e = l.length && ul.children[n];
+    if (e) { q.setAttribute('aria-activedescendant', e.id); e.scrollIntoView({block:'nearest'}); } else q.removeAttribute('aria-activedescendant');
+  };
+  const chercherA = () => {
+    const s = sansAccent(q.value).trim(), m = s.split(/\s+/).filter(Boolean);
+    const note = x => x.n === s ? 4 : x.n.startsWith(s) ? 3 : (' ' + x.n).includes(' ' + s) ? 2 : x.n.includes(s) ? 1 : 0;
+    l = m.length ? tout.filter(x => m.every(w => x.tout.includes(w))).map((x, i) => [x, note(x), i]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).slice(0, 40).map(a => a[0]) : tout.slice(0, 24);
+    ul.innerHTML = l.map((x, i) => `<li id="a-${i}" role="option"><b>${esc(x.t)}</b><em>${esc(x.g)}</em>${x.s ? `<span>${esc(x.s)}</span>` : ''}</li>`).join('') || `<li class="rien">Rien trouvé${discret ? '. Les titres Notion et Claude sont cachés' : pil.notion.etat === 'absent' ? '. Notion n’est pas encore relié' : ''}.</li>`;
+    ul.scrollTop = 0; viser1(0);
+  };
+  const choisirA = i => { const x = l[i]; if (!x) return; d.close(); x.f(); };
+  q.addEventListener('input', chercherA);
+  q.addEventListener('keydown', e => {
+    if (e.isComposing) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); viser1(n + (e.key === 'ArrowDown' ? 1 : -1)); }
+    else if (e.key === 'Enter') { e.preventDefault(); choisirA(n); }
+    else if (e.key === 'Escape') { e.preventDefault(); d.close(); }
+    else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); d.close(); }
+  });
+  ul.addEventListener('pointermove', e => { const li = e.target.closest('li[id]'), i = li ? [...ul.children].indexOf(li) : -1; if (i >= 0 && i !== n) viser1(i); });
+  d.addEventListener('click', e => { if (e.target === d) { d.close(); return; } const li = e.target.closest('li[id]'); if (li) choisirA([...ul.children].indexOf(li)); });
+  d.addEventListener('close', () => d.remove());
+  document.body.append(d); d.showModal(); chercherA(); q.focus();
+}
 
 // ═════════ Musique : l'app Spotify du Mac ═════════
 let titreEnCours = null, minMusique;
@@ -1656,7 +2090,7 @@ async function marquerMoment() {
   if (deja.some(m => Math.abs(m - t) < 4)) { avis('Ce moment est déjà gardé'); return; }
   if (await enregistrer([{op:'reglage', cle:'moment.' + id, valeur:{titre:titreEnCours.morceau, artiste:titreEnCours.artiste, t:[...deja, t].sort((a, b) => a - b).slice(-20)}}])) { avis(`Moment fort gardé à ${minutes(t)} : il reviendra à chaque écoute`); redessinerDonnees(); }
 }
-const redessinerDonnees = () => { cleDonnees = contexte()[0] + '|' + (contexte()[1] || []).join(); rendreDonnees(); };
+const redessinerDonnees = () => { cleDonnees = contexte()[0] + '|' + (contexte()[1] || []).join(); rendreDonnees(); rendreLecteur(); };
 const majRythme = () => { const e = $('r-etat'); if (e) e.textContent = texteRythme(); document.querySelectorAll('[data-musique=rythme]').forEach(b => b.setAttribute('aria-pressed', rythmeActif)); };
 async function suivreRythme() {
   clearTimeout(minRythme);
@@ -1744,11 +2178,12 @@ async function suivreMusique() {
   if (!document.hidden) {
     const resume = t => t && [t.joue, t.morceau, t.artiste, t.id].join('|');
     const avant = resume(titreEnCours), morceau = titreEnCours && titreEnCours.morceau, parti = Date.now();
-    try { const t = await api('/action', {action:'musique', ordre:'etat'}); titreEnCours = {...t, lu:(parti + Date.now()) / 2}; } catch (e) { titreEnCours = null; suivreRythme(); return; }
+    try { const t = await api('/action', {action:'musique', ordre:'etat'}); titreEnCours = {...t, lu:(parti + Date.now()) / 2}; } catch (e) { titreEnCours = null; suivreRythme(); rendreLecteur(); return; }
     // Un tempo tapé à la main vaut pour un seul morceau.
     if (tempo && tempo.main && morceau && titreEnCours.morceau && morceau !== titreEnCours.morceau) { tempo = null; frappes = []; }
     suivreRythme();
-    if (resume(titreEnCours) !== avant) { cleDonnees = contexte()[0] + '|' + (contexte()[1] || []).join(); rendreDonnees(); }
+    if (resume(titreEnCours) !== avant && dossierOuvert) rendreDossier();
+    rendreLecteur();
   }
   minMusique = setTimeout(suivreMusique, 15000);
 }
@@ -1772,6 +2207,7 @@ document.addEventListener('click', e => {
   if (!b) return;
   if (b.dataset.serie) montrerSerie(b.dataset.serie);
   else if (b.dataset.choix === 'serie') creerSerie();
+  else if (b.dataset.choix === 'session') mettreEnSession([...choix]).then(ok => { if (ok) viderChoix(); });
   else if (b.dataset.choix === 'telecharger') telecharger([...choix], 'Sélection du ' + dateCourte());
   else if (b.dataset.choix === 'cerveau') { envoyerCerveau([...choix], null); viderChoix(); }
   else if (b.dataset.choix === 'croiser') { melange.clear(); choix.forEach(id => melange.set(id, 1)); choix.clear(); majChoix(); changerMode('croiser'); }
@@ -1781,19 +2217,25 @@ const tenirMaj = v => { majTenue = v; toile.classList.toggle('choisir', v); $('p
 addEventListener('keyup', e => { if (e.key === 'Shift') tenirMaj(false); });
 addEventListener('blur', () => tenirMaj(false));
 const auHasard = () => { const l = I.filter((x, i) => x && libre(i)); if (l.length) voyager(tirer(l).id); };
-async function enregistrer(ops) { const r = await essayer(() => api('/perso', {ops})); if (r) P = {...P, ...await api('/perso')}; return !!r; }
+/** Enregistre des changements. Avec un nom, ⌘Z pourra les annuler. */
+async function enregistrer(ops, nom, contraire2) {
+  const inv = nom ? contraire2 || inverse(ops) : null, refaire = nom ? copie(ops) : null;
+  const r = await essayer(() => api('/perso', {ops}));
+  if (r) { const p = await essayer(() => api('/perso')); if (p) P = {...P, ...p}; if (inv) noterFait(nom, () => enregistrer(inv), () => enregistrer(refaire)); }
+  return !!r;
+}
 async function garder(ids, defaut) {
   const l = [...new Set(ids)].filter(it);
   if (!l.length) return;
   const r = await fenetre('Garder ces images', `<p>${l.length} images. Elles seront gardées dans ce navigateur.</p><label><span class="cache">Nom</span><input type="text" value="${esc(defaut)}" maxlength="120"></label>`, [['cerveau', 'Dans le Cerveau']]);
   if (!r) return;
   if (r.v === 'cerveau') { envoyerCerveau(l, r.t || defaut, true); return; }
-  if (await enregistrer([{op:'collection', valeur:{id:uid(), nom:r.t || defaut, ids:l}}])) avis(`Collection « ${r.t || defaut} » créée`);
+  if (await enregistrer([{op:'collection', valeur:{id:uid(), nom:r.t || defaut, ids:l}}], 'collection créée')) avis(`Collection « ${r.t || defaut} » créée`);
 }
 const dateCourte = () => new Date().toLocaleString('fr-BE', {day:'numeric', month:'long', hour:'2-digit', minute:'2-digit'});
 async function noter(id, n) {
   const v = pf(id).note === n ? null : n;
-  if (await enregistrer([{op:'fiche', ids:[id], champs:{note:v}}])) document.querySelectorAll(`.etoiles [data-id="${id}"]`).forEach(b => b.classList.toggle('on', +b.dataset.note <= (v || 0)));
+  if (await enregistrer([{op:'fiche', ids:[id], champs:{note:v}}], 'note changée')) document.querySelectorAll(`.etoiles [data-id="${id}"]`).forEach(b => b.classList.toggle('on', +b.dataset.note <= (v || 0)));
 }
 function action(a) {
   const x = choisi && it(choisi);
@@ -1831,6 +2273,7 @@ function action(a) {
     case 'prompt': copier(x.prompt, 'Prompt copié : colle-le dans Midjourney'); break;
     case 'copier': essayer(async () => { await api('/action', {action:'copier', ids:[x.id]}); avis('Copié : colle-le avec ⌘V'); }); break;
     case 'finder': essayer(() => api('/action', {action:'finder', ids:[x.id]})); break;
+    default: actionBureau(a, x);
   }
 }
 
@@ -2311,12 +2754,15 @@ $('panneau').addEventListener('dragstart', e => {
   if (!x || !e.target.closest('img')) return;
   const u = location.origin + '/f' + cheminURL(x.chemin) + '?dl=1', m = {jpg:'image/jpeg', jpeg:'image/jpeg', png:'image/png', webp:'image/webp', avif:'image/avif', gif:'image/gif'}[ext(x.chemin)] || 'application/octet-stream';
   e.dataTransfer.effectAllowed = 'copy';
+  e.dataTransfer.setData('text/x-ghostview', x.id);   // vers la session
   e.dataTransfer.setData('DownloadURL', `${m}:${x.chemin.split('/').pop().replace(/:/g, '-')}:${u}`);
 });
 document.addEventListener('keydown', e => {
   const sur = e.target.closest ? e.target : document.body;
   if (document.querySelector('dialog[open]') || sur.closest('input[type=search],input[type=text],select')) { if (e.key === 'Escape' && e.target.id === 'q') e.target.blur(); return; }
   const cmd = e.metaKey || e.ctrlKey, k = e.key.toLowerCase();
+  if (cmd && !false && !e.altKey && k === 'k' && $('entree').hidden) { e.preventDefault(); allerA(); return; }
+  if (toucheBureau(e, cmd, k)) return;
   if (e.key === 'Shift') return;
   if (choix.size && $('entree').hidden && e.key === 'Escape') { viderChoix(); return; }
   if (choix.size && $('entree').hidden && !cmd && !e.altKey && k === 's') { e.preventDefault(); creerSerie(); return; }
@@ -2332,7 +2778,7 @@ document.addEventListener('keydown', e => {
   }
   if (cmd || e.altKey) return;
   const n = /^(?:Digit|Numpad)([0-5])$/.exec(e.code || '');
-  if (false) { if (+n[1]) noter(choisi, +n[1]); else enregistrer([{op:'fiche', ids:[choisi], champs:{note:null}}]).then(rendrePanneau); }
+  if (false) { if (+n[1]) noter(choisi, +n[1]); else enregistrer([{op:'fiche', ids:[choisi], champs:{note:null}}], 'note effacée').then(rendrePanneau); }
   else if (e.key === '/') { e.preventDefault(); $('q').focus(); $('q').select(); }
   else if (e.key === 'Escape' && mode === 'boules' && !choisi && (poste || boule)) { if (poste) montrerBoules(); else { boule = null; voirBoules(); } }
   else if (e.key === 'Escape') { if (pilote) arreterPilote(); else if (choisi && mode !== 'derive') { choisi = null; rendrePanneau(); } else { choisi = null; $('panneau').hidden = true; carte(); } }
@@ -2345,7 +2791,7 @@ document.addEventListener('keydown', e => {
   else if (e.key.startsWith('Arrow') && !sur.closest('input')) { const p = .14; if (e.key === 'ArrowLeft') vise.a -= p; if (e.key === 'ArrowRight') vise.a += p; if (e.key === 'ArrowUp') vise.b = borner(vise.b + p, -1.45, 1.45); if (e.key === 'ArrowDown') vise.b = borner(vise.b - p, -1.45, 1.45); dernierGeste = performance.now(); }
 });
 addEventListener('resize', () => { dimensionner(); poserBas(); if (!$('cerveau').hidden) recadrer(); });
-document.addEventListener('visibilitychange', () => { if (!document.hidden && pret3d) { relireCerveaux(); suivreRythme(); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && pret3d) { relireCerveaux(); suivreRythme(); suivrePilotage(); } });
 Son.prevenir = avis;
 // Dès que le panneau se cache, sa vidéo s'arrête (sinon on l'entendrait encore).
 new MutationObserver(() => { if ($('panneau').hidden) { $('panneau').querySelectorAll('video').forEach(v => { v.pause(); v.remove(); }); Son.verifier(); } }).observe($('panneau'), {attributes:true, attributeFilter:['hidden']});
@@ -2355,6 +2801,595 @@ addEventListener('pagehide', () => {
   const corps = JSON.stringify({ops:[...touches].flatMap(id => opsCerveau(id, versionDe(id)))});
   fetch('/perso', {method:'POST', keepalive:corps.length < 60000, headers:{'Content-Type':'application/json'}, body:corps}).catch(() => {});
 });
+
+// ═════════ Bureau créatif : historique, dossiers, sessions et lecteur ═════════
+
+// ── Avancer, revenir, annuler ──
+// Les vues se parcourent avec ‹ ›. ⌘Z annule la dernière chose faite : une vue, ou un changement.
+let vues = [], iVue = -1, faits = [], annules = [], minVue, enRetour = false, enRoute = false, camAvant = null, dossierOuvert = null;
+const copie = v => JSON.parse(JSON.stringify(v));
+// Ajouter une image à la session ne change pas de vue : ⌘Z annule l'ajout. Une nouvelle série d'idées, si.
+const signeVue = v => v.mode === 'session' ? JSON.stringify(['session', v.session, v.serieIdees, v.dossier, v.genre]) : JSON.stringify([v.mode, v.vue ? v.vue[0].map(p => p[0]) : null, v.mode === 'contraires' ? v.contraire : 0, v.boule, v.paire ? v.paire.map(b => b.id) : 0, v.dossier, v.genre, v.vue ? 0 : v.depart]);
+function etatVue() {
+  return {mode, centre, choisi, depart, chemin:[...chemin], melange:[...melange], contraire, etincelle, idee, serie, projet:projet && projet.id, boule:boule && boule.id, paire:mode === 'boules' && poste ? paire : null,
+    couleur, couleurN, accord, idees:[...idees], serieIdees, session:(laSession() || {}).id, vue:derniereVue, dossier:dossierOuvert, genre, cam:{...vise}};
+}
+/** Appelé quand l'écran change : on note la vue une fois le changement terminé. */
+function marquerVue() {
+  if (enRetour || !pret3d) return;
+  if (!camAvant) camAvant = {...vise};
+  clearTimeout(minVue);
+  minVue = setTimeout(poserVue, 260);
+}
+function poserVue() {
+  clearTimeout(minVue);
+  if (enRetour || !camAvant) return;
+  const v = etatVue(), s = signeVue(v), cam = camAvant;
+  camAvant = null;
+  if (iVue >= 0 && vues[iVue].s === s) { vues[iVue] = {...v, s, t:vues[iVue].t}; return; }
+  if (iVue >= 0) vues[iVue].cam = cam;   // l'endroit exact qu'on quitte
+  vues = vues.slice(0, iVue + 1).concat({...v, s, t:performance.now()}).slice(-80);
+  iVue = vues.length - 1; annules = [];
+  majFleches();
+}
+function majFleches() { $('b-avant').disabled = iVue <= 0; $('b-apres').disabled = iVue >= vues.length - 1; }
+async function allerVue(n) {
+  poserVue();
+  const j = iVue + n;
+  if (enRoute) return false;
+  if (j < 0 || j >= vues.length) { avis(n < 0 ? 'Tu es au début' : 'Tu es à la dernière vue'); return false; }
+  vues[iVue].cam = {...vise};
+  iVue = j; enRoute = enRetour = true; majFleches();
+  try { await restaurer(vues[j]); } finally { enRoute = false; setTimeout(() => { if (!enRoute) { enRetour = false; camAvant = null; } }, 300); }
+  return true;
+}
+async function restaurer(v) {
+  arreterPilote(); demande++; demandeBoules++;
+  if (!$('cerveau').hidden) actionCerveau('fermer');
+  genre = v.genre; majGenre();
+  mode = v.mode; centre = v.centre; depart = v.depart; chemin = [...v.chemin]; contraire = v.contraire; etincelle = v.etincelle; idee = v.idee; serie = v.serie;
+  projet = lesProjets().find(p => p.id === v.projet) || null; couleur = v.couleur; couleurN = v.couleurN; accord = v.accord; idees = [...v.idees]; serieIdees = v.serieIdees;
+  choisi = v.choisi && it(v.choisi) ? v.choisi : null;
+  melange.clear(); v.melange.forEach(([id, x]) => melange.set(id, x));
+  if (idee && mode === 'idee') $('q').value = idee.q;
+  if (mode === 'boules' && !v.paire) { choisi = null; await montrerBoules(v.boule || undefined); }
+  else {
+    boule = null; if (v.paire) paire = v.paire;
+    if (mode === 'session') poserSession();
+    else if (v.vue) montrer(...v.vue); else revenirCarte();
+    rendrePanneau(); rendreModes();
+  }
+  rendreJournal();
+  if (v.dossier !== dossierOuvert) { if (v.dossier) ouvrirDossier(v.dossier); else fermerDossier(); }
+  if (!poste) Object.assign(vise, v.cam);
+  dernierGeste = performance.now();
+}
+/** Un changement qu'on pourra annuler. */
+function noterFait(nom, defaire, refaire) { faits.push({nom, defaire, refaire, t:performance.now()}); if (faits.length > 60) faits.shift(); annules = []; }
+async function annulerFait() {
+  poserVue();
+  if (enRoute) return;
+  const f = faits[faits.length - 1];
+  if (f && (iVue <= 0 || f.t >= vues[iVue].t)) {
+    faits.pop();
+    if (await f.defaire() === false) { faits.push(f); return; }
+    annules.push(f); avis('Annulé : ' + f.nom); rafraichir();
+  } else if (iVue > 0) { annules.push(null); await allerVue(-1); }
+  else avis('Rien à annuler');
+}
+async function refaireFait() {
+  if (enRoute) return;
+  if (!annules.length) { avis('Rien à rétablir'); return; }
+  const f = annules.pop(), reste = annules;
+  if (!f) { await allerVue(1); annules = reste; return; }
+  if (await f.refaire() === false) { annules.push(f); return; }
+  f.t = performance.now(); faits.push(f); annules = reste;
+  avis('Rétabli : ' + f.nom); rafraichir();
+}
+/** L'opération contraire, calculée avant d'enregistrer. Elle ne touche qu'à ce qui a été changé. */
+function inverse(ops) {
+  const inv = [];
+  for (const o of ops) {
+    const c = (P.collections || []).find(x => x.id === (o.id || (o.valeur || {}).id));
+    if (o.op === 'reglage') inv.unshift({op:'reglage', cle:o.cle, valeur:P.reglages[o.cle] === undefined ? null : copie(P.reglages[o.cle])});
+    else if (o.op === 'collection') inv.unshift(c ? {op:'collection', valeur:copie(c)} : {op:'collection-supprimer', id:o.valeur.id});
+    else if (o.op === 'collection-supprimer' && c) inv.unshift({op:'collection', valeur:copie(c)});
+    else if (o.op === 'collection-ids' && c) {
+      const avant = c.ids || [], la = new Set(avant);
+      inv.unshift({op:'collection-ids', id:o.id, retirer:(o.ajouter || []).filter(x => !la.has(x)), ajouter:(o.retirer || []).filter(x => la.has(x))}, {op:'collection-ids', id:o.id, ordre:[...avant]});
+    }
+    else if (o.op === 'fiche') o.ids.forEach(id => inv.unshift({op:'fiche', ids:[id], champs:Object.fromEntries(Object.keys(o.champs).map(k => [k, pf(id)[k] === undefined ? null : copie(pf(id)[k])]))}));
+    else return null;
+  }
+  return inv;
+}
+function rafraichir() {
+  totalUnivers = null;
+  if (choisi) rendrePanneau();
+  if (mode === 'session') { if (dansSession().size) poserSession(); else jouerSession(); }
+  else if (mode === 'series' && serie && !lesSeries().some(c => c.id === serie)) carte();
+  else if (mode === 'series' && serie) montrerSerie(serie);
+  else if (mode === 'boules' && !poste && boules.length) { boules.forEach(eclairer); creerNoms(); rendreModes(); }
+  else rendreModes();
+  rendreSession(); rendreLecteur();
+  if (dossierOuvert && !dossierDe(dossierOuvert)) fermerDossier(); else if (dossierOuvert) rendreDossier();
+  redessinerDonnees();
+}
+/** Vide le journal et revient à la carte entière. ⌘Z retrouve les deux d'un coup. */
+function viderJournal() {
+  poserVue();
+  const avant = [...voyage], k = iVue;
+  if (!avant.length && mode === 'carte') { base0(); avis('Te voilà à la base'); return; }
+  base0(); camAvant = {...vise}; poserVue();
+  const bouge = iVue !== k;
+  noterFait('journal vidé', async () => { voyage = [...avant]; rendreJournal(); if (bouge) await allerVue(-1); }, async () => { voyage = []; rendreJournal(); if (bouge) await allerVue(1); });
+  avis('Journal vidé. ⌘Z pour le retrouver');
+}
+function base0() {
+  voyage = []; centre = choisi = depart = null; chemin = []; melange.clear(); idee = null; boule = null; $('q').value = '';
+  $('panneau').hidden = true; fermerDossier();
+  if (!$('cerveau').hidden) actionCerveau('fermer');
+  genre = 'tout'; majGenre(); rendreJournal(); carte();
+  Object.assign(vise, {x:0, y:0, z:0, d:D0, a:.5, b:.28});
+}
+const LOIN = 138;   // la distance qui montre tout l'univers
+
+// ── Tout, images ou vidéos ──
+function majGenre() { document.querySelectorAll('[data-genre]').forEach(b => b.setAttribute('aria-pressed', b.dataset.genre === genre)); }
+function changerGenre(g) {
+  if (g === genre) g = 'tout';
+  genre = g; majGenre(); arreterPilote();
+  avis({tout:'Images et vidéos', image:'Images seulement', video:'Vidéos seulement'}[g]);
+  if (mode === 'derive' && centre) voyager(centre, true);
+  else if (mode === 'boules') montrerBoules(boule && !poste ? boule.id : undefined);
+  else if (mode === 'session') jouerSession();
+  else if (mode === 'projet' && projet) montrerProjet(projet.id);
+  else if (mode === 'croiser' && melange.size) croiser();
+  else if (mode === 'contraires' && centre) contraires();
+  else if (mode === 'traversee' && chemin.length) traverser(chemin[0], chemin[chemin.length - 1]);
+  else if (mode === 'idee' && idee) chercherIdee(idee.q);
+  else if (mode === 'couleur' && couleur) memeCouleur(couleur);
+  else if (mode === 'accord') accorder();
+  else if (mode === 'etincelle') nouvelleEtincelle();
+  else if (mode === 'series' && serie) montrerSerie(serie);
+  else { revenirCarte(); rendreModes(); }
+  marquerVue();
+}
+
+// ── Sessions : on y met ce qu'on veut, on joue, on cherche la suite ──
+// Une session est une collection rangée dans « Sessions » : on la retrouve aussi dans la version classique.
+let idees = [], ideesVues = [], accord = null, serieIdees = 0;   // serieIdees : change à chaque nouvelle série d'idées
+const lesSessions = () => (P.collections || []).filter(c => c.parent === 'sessions');
+const laSession = () => { const l = lesSessions(); return l.find(c => c.id === P.reglages['session.active']) || l[l.length - 1] || null; };
+const dansSession = () => new Set(((laSession() || {}).ids || []).filter(it));
+const mots1 = (n, un, des) => `${nf(n)} ${n > 1 ? des : un}`;
+function opsSession(nom, ids) {
+  const id = 'session-' + uid().slice(0, 13);
+  return [id, [...(P.collections || []).some(c => c.id === 'sessions') ? [] : [{op:'collection', valeur:{id:'sessions', nom:'Sessions', ids:[]}}],
+    {op:'collection', valeur:{id, nom, parent:'sessions', ids}}, {op:'reglage', cle:'session.active', valeur:id}]];
+}
+async function mettreEnSession(liste) {
+  return false;
+  const deja = dansSession(), l = [...new Set(liste)].filter(id => it(id) && !deja.has(id)), s = laSession();
+  if (!l.length) { avis('Déjà dans la session'); return false; }
+  const nom = s ? s.nom : 'Session du ' + dateCourte();
+  if (!await enregistrer(s ? [{op:'collection-ids', id:s.id, ajouter:l}] : opsSession(nom, l)[1], `${mots1(l.length, 'fichier ajouté', 'fichiers ajoutés')} à « ${nom} »`)) return false;
+  avis(`${mots1(l.length, 'fichier ajouté', 'fichiers ajoutés')} à « ${nom} »`);
+  apresSession();
+  return true;
+}
+async function sortirDeSession(id) {
+  const s = laSession();
+  if (s && await enregistrer([{op:'collection-ids', id:s.id, retirer:[id]}], `fichier retiré de « ${s.nom} »`)) { avis('Retiré de la session. ⌘Z pour le remettre'); apresSession(); }
+}
+const basculerSession = id => dansSession().has(id) ? sortirDeSession(id) : mettreEnSession([id]);
+function apresSession() {
+  rendreSession(); majDonnees();
+  if (choisi) rendrePanneau();
+  if (mode === 'session') { if (dansSession().size) poserSession(); else jouerSession(); } else rendreModes();
+  if (dossierOuvert) rendreDossier();
+}
+async function nouvelleSession() {
+  const n = await demander('Nouvelle session', 'Session du ' + dateCourte());
+  if (n && await enregistrer(opsSession(n, [])[1], `session « ${n} » créée`)) { idees = []; avis(`Session « ${n} » créée : ajoute tes fichiers`); apresSession(); }
+}
+async function gererSession() {
+  const s = laSession();
+  if (!s) { nouvelleSession(); return; }
+  const r = await fenetre('Tes sessions', `<div class="liste">${[...lesSessions()].reverse().map(c => `<label><input type="radio" name="s" value="${esc(c.id)}"${c.id === s.id ? ' checked' : ''}><span><b>${esc(c.nom)}</b>${mots1((c.ids || []).length, 'fichier', 'fichiers')}</span></label>`).join('')}</div>`, [['supprimer', 'Supprimer'], ['renommer', 'Renommer'], ['nouvelle', 'Nouvelle'], ['choisir', 'Choisir']]);
+  if (!r) return;
+  const c = lesSessions().find(x => x.id === r.champs.s) || s;
+  if (r.v === 'nouvelle') { nouvelleSession(); return; }
+  if (r.v === 'choisir' && await enregistrer([{op:'reglage', cle:'session.active', valeur:c.id}], `choix de la session « ${c.nom} »`)) idees = [];
+  if (r.v === 'renommer') { const n = await demander('Renommer la session', c.nom); if (n) await enregistrer([{op:'collection', valeur:{...c, nom:n, ids:undefined}}], 'session renommée'); }
+  // Les images restent dans l'archive : seul le groupe disparaît.
+  if (r.v === 'supprimer' && await enregistrer([{op:'collection-supprimer', id:c.id}], `session « ${c.nom} » supprimée`)) { idees = []; avis(`« ${c.nom} » est supprimée. Les images restent dans ton archive. ⌘Z pour la remettre`); }
+  apresSession();
+}
+/** La session au centre ; autour, ce qui pourrait la compléter. */
+async function jouerSession() {
+  return;
+  arreterPilote(); fermerDossier();
+  marquerVue(); serieIdees++;
+  mode = 'session'; choisi = null; $('panneau').hidden = true;
+  const s = laSession(), l = [...dansSession()];
+  idees = []; rendreModes();
+  if (!s || !l.length) { demande++; revenirCarte(); rendreModes(); cadrer(); return; }
+  poserSession();
+  const r = await enCours(() => chercher({poids:Object.fromEntries(l.slice(-24).map(id => [id, 1])), n:L < 760 ? 9 : 16, audace:audace * .7, sauf:[...l, ...ideesVues.slice(-64)]}));
+  if (!r || mode !== 'session') return;
+  // Quand presque tout a été proposé, on recommence.
+  if (r.length < 4) ideesVues = [];
+  idees = r; ideesVues.push(...r); ideesVues = ideesVues.slice(-160);
+  poserSession();
+}
+function poserSession() {
+  const l = [...dansSession()].slice(-60), la = new Set(l);
+  if (!l.length) { revenirCarte(); rendreModes(); return; }
+  idees = idees.filter(id => it(id) && !la.has(id));
+  const s = l.length > 30 ? 1.5 : l.length > 12 ? 1.8 : 2.2, dedans = spirale(l, 0, s);
+  const r = Math.max(3.2, ...dedans.map(p => Math.hypot(p[1] / 1.35, p[2]))) + s * .5 + 1.9;
+  montrer([...dedans, ...cercle(idees, r, 1.9, .2, .72)], idees.map((x, n) => [l[n % l.length], x]), l[0]);
+  rendreModes();
+}
+async function cliquerSession(id) {
+  if (dansSession().has(id) || !idees.includes(id)) { choisir(id); return; }
+  if (!await mettreEnSession([id])) return;
+  // Une nouvelle idée prend la place libre.
+  const l = [...dansSession()], r = await chercher({poids:Object.fromEntries(l.slice(-24).map(x => [x, 1])), n:1, audace:audace * .7, sauf:[...l, ...idees, ...ideesVues.slice(-64)]}).catch(() => []);
+  if (mode === 'session' && r.length) { idees.push(...r); ideesVues.push(...r); poserSession(); }
+}
+function consigneSession() {
+  const s = laSession(), n = dansSession().size, clip = s && musDe('c:' + s.id).clip;
+  if (!s || !n) return '<span>Mets des images et des vidéos dans ta session : touche A, bouton « Dans la session », ou glisse des fichiers depuis le Finder.</span><button class="p petit" data-a="session-gerer">' + (s ? esc(s.nom) : 'Nouvelle session') + '</button>';
+  return `<b>${esc(s.nom)}</b><span>${mots1(n, 'fichier', 'fichiers')}. Clique sur une idée autour pour l’ajouter.</span>${reglage()}<button class="p petit" data-a="session-idees">D’autres idées</button>${clip ? `<button class="p petit" data-a="session-page">Clip : ${esc(clip.titre)}</button>` : ''}<button class="p petit" data-a="session-page">Ouvrir la page</button><button class="p petit" data-a="session-cerveau">Dans le Cerveau</button>`;
+}
+/** Le plateau de la session, en bas à droite. On peut y déposer une image ou des fichiers. */
+function rendreSession() {
+  return;
+  const s = laSession(), l = s ? [...dansSession()] : [];
+  $('session').innerHTML = `<button class="s-nom" data-a="session-gerer" title="Choisir, renommer ou créer une session"><b>${esc(s ? s.nom : 'Nouvelle session')}</b><em>${l.length ? nf(l.length) : ''}</em></button>
+    <div class="s-vue">${l.slice(-5).reverse().map(id => `<button data-s-image="${id}" title="${esc(titre(it(id)))}"><img src="${esc(it(id).mini)}" alt="${esc(titre(it(id)))}" draggable="false"></button>`).join('') || '<span>Dépose des fichiers ici</span>'}</div>
+    <div class="s-cmd"><button class="p petit plein" data-a="session-jouer"${l.length ? '' : ' disabled'}>Jouer et chercher</button><label class="p petit" title="Ajouter des fichiers depuis le Mac">Ajouter<input type="file" id="s-fichiers" multiple accept="image/*,video/*,.psd,.psb,.ai,.eps,.svg"></label></div>`;
+}
+const ACCEPTES = /\.(jpe?g|png|webp|heic|heif|tiff?|gif|bmp|avif|mp4|mov|m4v|psd|psb|ai|eps|svg)$/i;
+let envoi = false;
+/** Des fichiers du Mac : Ghostview les copie dans l'archive, puis les met dans la session. Les originaux ne bougent pas. */
+async function importerDansSession(fichiers) {
+  return;
+  const l = [...fichiers].filter(f => ACCEPTES.test(f.name));
+  if (!l.length) { avis('Dépose des images, des vidéos, ou des fichiers PSD, AI et SVG'); return; }
+  if (envoi) { avis('Un envoi est déjà en cours'); return; }
+  envoi = true;
+  try {
+    const lot = uid();
+    let rates = 0;
+    for (const [i, f] of l.entries()) {
+      avis(`Copie ${i + 1} sur ${l.length} : ${f.name}`);
+      try { const r = await fetch(`/importer?lot=${lot}&nom=${encodeURIComponent(f.name)}&mtime=${f.lastModified || 0}`, {method:'POST', headers:{'Content-Type':'application/octet-stream'}, body:f}); if (!r.ok) rates++; } catch (e) { rates++; }
+    }
+    if (rates === l.length) { avis('Les fichiers n’ont pas pu être copiés'); return; }
+    const q = await api('/action', {action:'ranger-entree', lot}), t = await suivre(q.tache, x => avis(x.message || 'Rangement…'));
+    if (t.etat !== 'fini') throw new Error(t.message || 'Le rangement n’a pas marché');
+    const ids = [...new Set(t.recus || [])], s = laSession();
+    if (!ids.length) { avis(t.message || 'Aucun nouveau fichier'); return; }
+    if (!await enregistrer(s ? [{op:'collection-ids', id:s.id, ajouter:ids}] : opsSession('Session du ' + dateCourte(), ids)[1], `${mots1(ids.length, 'fichier ajouté', 'fichiers ajoutés')} à la session`)) return;
+    if (ids.every(it)) { avis(`${mots1(ids.length, 'fichier ajouté', 'fichiers ajoutés')}${rates ? `, ${rates} non copié(s)` : ''}`); apresSession(); return; }
+    // De nouvelles images : la carte doit leur trouver une place, puis la session s'ouvre.
+    avis('Je place tes fichiers sur la carte…');
+    const c = await api('/action', {action:'odyssee'});
+    if (c.tache) await suivre(c.tache, x => avis(x.message || 'Je place tes fichiers sur la carte…'));
+    await envoyerCerveaux();
+    location.hash = 'session'; location.reload();
+  } catch (e) { avis(e.message); } finally { envoi = false; }
+}
+const vientDuFinder = e => false && [...e.dataTransfer.types].includes('Files');
+document.addEventListener('dragover', e => {
+  if (document.querySelector('dialog[open]') || !$('cerveau').hidden || !$('entree').hidden) return;
+  if (vientDuFinder(e) || [...e.dataTransfer.types].includes('text/x-ghostview')) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; document.body.classList.add('depose'); }
+});
+for (const t of ['dragleave', 'dragend']) document.addEventListener(t, e => { if (t === 'dragend' || !e.relatedTarget) document.body.classList.remove('depose'); });
+document.addEventListener('drop', e => {
+  if (!document.body.classList.contains('depose')) return;
+  e.preventDefault(); document.body.classList.remove('depose');
+  const id = e.dataTransfer.getData('text/x-ghostview');
+  if (id && it(id)) { if (e.target.closest('#session')) mettreEnSession([id]); }
+  else if (e.dataTransfer.files.length) importerDansSession(e.dataTransfer.files);
+});
+document.addEventListener('change', e => { if (e.target.id === 's-fichiers' && e.target.files.length) importerDansSession(e.target.files); });
+
+// ── La page d'un dossier : projet, série, session ou dossier ──
+const cleCourte = (debut, cle) => (debut + cle.replace(/[^A-Za-z0-9]/g, '')).slice(0, 40);
+const noteDe = cle => { const v = P.reglages[cleCourte('dossier.', cle)]; return v && typeof v === 'object' ? v : {}; };
+let docs = [], docsDe = '', docsRate = false, dosGenre = 'tout', dosNb = 48, appsMac = [], usages = lireChoix('ghostview.usages', {}) || {};
+function sansGenre(f) { const g = genre; genre = 'tout'; try { return f(); } finally { genre = g; } }
+function dossierDe(cle) {
+  const id = String(cle || '').slice(2), note = noteDe(String(cle || ''));
+  let d = null;
+  if (/^p:/.test(cle)) { const p = lesProjets().find(x => x.id === id); if (p) d = {nom:p.nom, ancien:p.ancien, type:p.type || 'Projet', statut:p.statut, notion:p.notion, nid:netId(p.id), pid:p.id, ids:sansGenre(() => deProjet(p))}; }
+  else if (/^c:/.test(cle)) { const c = (P.collections || []).find(x => x.id === id); if (c) d = {nom:c.nom, type:{sessions:'Session', series:'Série'}[c.parent] || 'Dossier', statut:'', notion:'', nid:'', ids:(c.ids || []).filter(it)}; }
+  else if (/^n:/.test(cle)) { const p = vifs.get(id) || nPar.get(id); if (p) d = {nom:p.nom || p.t, type:p.type || 'Notion', statut:p.statut || '', notion:p.u, nid:id, ids:[]}; }
+  if (!d) return null;
+  // Un nom automatique (« Session du… ») ne sert pas à chercher des documents.
+  const auto = /^(session|sélection|selection|série|traversée|odyssée) du |^test\b/i.test(d.nom) ? [] : [d.nom, d.ancien].filter(Boolean).flatMap(s => s.split(/\s[—–-]\s/));
+  d.cle = cle; d.liens = Array.isArray(note.liens) ? note.liens.filter(x => x && /^https:\/\//.test(x.u || '')) : [];
+  d.mots = [...new Set([...auto, ...String(note.mots || '').split(',')].map(s => s.trim()).filter(s => sansAccent(s).replace(/[^a-z0-9]/g, '').length > 3))];
+  return d;
+}
+const compterUsage = k => { usages[k] = (usages[k] || 0) + 1; garderChoix('ghostview.usages', usages); };
+function liesDossier(d) {
+  const noms = d.mots.map(enMots), parle = s => { const m = enMots(s); return noms.some(x => m.includes(x)); };
+  const sous = x => { for (let y = x, k = 0; d.nid && y && k < 14; k++) { if (y.p === d.nid) return true; y = nPar.get(y.p); } return false; };
+  const notes = notesClaude(), liens = new Set(d.liens.map(l => (/[0-9a-f]{32}/i.exec(l.u.replace(/-/g, '')) || [''])[0].toLowerCase()));
+  const pages = recentes().filter(x => x.id !== d.nid && !liens.has(x.id) && (sous(x) || parle(x.t)));
+  const disc = pil.claude.filter(s => parle(s.t) || (s.dossier && parle(s.dossier) && s.dossier.trim().length > 5 && noms.some(n => n === enMots(s.dossier))) || (d.pid && ((notes.get(s.id) || [{}])[0].projets || []).includes(d.pid)));
+  const nb = new Map();
+  pil.claude.forEach(s => new Set((s.pages || []).map(x => x.u)).forEach(u => nb.set(u, (nb.get(u) || 0) + 1)));
+  // Une page liée à une seule discussion du dossier lui appartient ; les autres doivent en parler dans leur titre.
+  const deDisc = new Set(disc.filter(s => parle(s.t)).flatMap(s => (s.pages || []).map(x => x.u)));
+  const artefacts = pagesClaude().filter(x => parle(x.t) || (deDisc.has(x.u) && nb.get(x.u) === 1)).map(x => ({...x, nb:nb.get(x.u) || 1}));
+  return {pages, disc, artefacts};
+}
+/** Les documents à mettre en avant : ceux qu'on utilise le plus, sur le Mac, dans Claude et dans Ghostview. */
+function principaux(d, l) {
+  const frais = t => { const j = (Date.now() - new Date(t)) / 864e5; return j < 7 ? 3 : j < 30 ? 2 : j < 120 ? 1 : 0; }, ouvert = k => 3 * Math.log2(1 + (usages[k] || 0));
+  const fois = (n, t) => n > 1 ? `${t} ${nf(n)} fois` : '';
+  const r = [
+    ...l.artefacts.map(x => ({k:x.u, g:'Page Claude', t:x.t, u:x.u, note:2.5 * x.nb + frais(x.date), pq:x.nb > 1 ? `Utilisée dans ${x.nb} discussions` : 'Créée avec Claude'})),
+    ...l.disc.map(s => ({k:s.id, g:'Discussion', t:s.t || 'Sans titre', u:lienClaude(s), note:Math.log2(1 + (s.tours || 0)) + frais(s.date), pq:s.tours ? mots1(s.tours, 'échange', 'échanges') : 'Claude'})),
+    ...docs.map((x, i) => ({k:x.c, g:x.ext.toUpperCase(), t:x.t, doc:i, note:x.note, pq:fois(x.fois, 'Ouvert') || x.dossier})),
+    ...l.pages.map(x => ({k:x.id, g:x.base ? 'Base Notion' : 'Notion', t:x.t, u:lienNotion(x.u), note:1 + frais(x.m), pq:'Modifiée ' + (quand(x.m) === 'maintenant' ? 'à l’instant' : quand(x.m))})),
+    ...d.liens.map((x, i) => ({k:x.u, g:lienNotion(x.u) ? 'Notion' : 'Lien', t:x.t, u:x.u, note:3.2 - i * .05, pq:'Lié à ce dossier'}))
+  ].filter(x => x.u || x.doc !== undefined);
+  r.forEach(x => { x.note += ouvert(x.k); if (usages[x.k] > 1) x.pq = `Ouvert ${nf(usages[x.k])} fois ici`; });
+  return r.sort((a, b) => b.note - a.note).slice(0, 8);
+}
+async function ouvrirDossier(cle) {
+  return;
+  const d = dossierDe(cle);
+  if (!d) { avis('Ce dossier n’existe plus'); return; }
+  if (!$('cerveau').hidden) actionCerveau('fermer');
+  arreterPilote();
+  const neuf = dossierOuvert !== cle;
+  dossierOuvert = cle;
+  if (neuf) { docs = []; docsDe = ''; docsRate = false; dosGenre = genre; dosNb = 48; $('panneau').hidden = true; choisi = null; document.body.classList.remove('avec-panneau'); }
+  $('dossier').hidden = false; document.body.classList.add('avec-dossier');
+  rendreDossier(); cadrer(); marquerVue();
+  if (neuf) $('dossier').scrollTop = 0;
+  const demandes = [chercherDocs(cle, d.mots)];
+  if (!appsMac.length) demandes.push(api('/bureau/apps').then(r => { appsMac = r.apps; }).catch(() => {}));
+  await Promise.all(demandes);
+  if (dossierOuvert === cle) rendreDossier();
+}
+// Une recherche qui n’aboutit pas n’est pas « aucun document » : on le dit, avec un bouton pour réessayer.
+const chercherDocs = (cle, mots) => api('/bureau/documents', {mots}).then(r => { if (dossierOuvert === cle) { docs = r.documents; docsDe = cle; docsRate = false; } }).catch(() => { if (dossierOuvert === cle) { docsDe = cle; docsRate = true; } });
+const rateD = () => '<p class="ctx">Le Mac n’a pas fini de chercher les documents. <button class="p petit" data-d="chercher">Réessayer</button></p>';
+function fermerDossier() {
+  if (!dossierOuvert) return;
+  dossierOuvert = null;
+  $('dossier').hidden = true; document.body.classList.remove('avec-dossier');
+  cadrer(); marquerVue();
+}
+const ligneD = (attr, t, e, s, k) => `<li><${attr.startsWith('href') ? 'a' : 'button'} ${attr} data-usage="${esc(k)}"><b>${esc(t)}</b><em>${esc(e)}</em>${s ? `<span>${esc(s)}</span>` : ''}</${attr.startsWith('href') ? 'a' : 'button'}></li>`;
+const attrLien = u => `href="${esc(u)}"${/^https:/.test(u) ? ' ' + lienHors : ''}`;
+function rendreDossier() {
+  const d = dossierDe(dossierOuvert), e = $('dossier');
+  if (!d) { fermerDossier(); return; }
+  const l = liesDossier(d), haut = e.scrollTop, cache = '<p class="ctx">Caché par le mode discret.</p>', P8 = discret ? [] : principaux(d, l);
+  const X = d.ids.map(it).filter(Boolean), par = {tout:X.length, image:X.filter(x => x.type !== 'video').length, video:X.filter(x => x.type === 'video').length};
+  const vus = X.filter(x => dosGenre === 'tout' || (x.type === 'video') === (dosGenre === 'video'));
+  const colonneD = (t, n, corps) => `<section><h2>${t}<em>${n ? nf(n) : ''}</em></h2>${corps}</section>`;
+  e.innerHTML = `<div class="d-page"><header><div><span class="k">${esc([d.type, d.statut].filter(Boolean).join(' · '))}</span><h1>${esc(d.nom)}</h1><p class="ctx">${mots1(X.length, 'visuel', 'visuels')}${discret ? '' : ` · ${mots1(l.pages.length + d.liens.filter(x => lienNotion(x.u)).length, 'page Notion', 'pages Notion')} · ${mots1(l.disc.length + l.artefacts.length, 'élément Claude', 'éléments Claude')} · ${docsDe !== d.cle ? 'recherche des documents…' : docsRate && !docs.length ? 'documents à rechercher' : mots1(docs.length, 'document', 'documents')}`}</p></div>
+    <div class="cmd">${X.length ? '<button class="p petit plein" data-d="explorer">Explorer dans l’univers</button><button class="p petit" data-d="session">Mettre dans la session</button>' : ''}${lienNotion(d.notion) && !discret ? `<a class="p petit" ${attrLien(d.notion)}>Ouvrir dans Notion</a>` : ''}<button class="p petit" data-d="mots">Mots-clés</button><button class="p petit" data-d="lien">Ajouter un lien</button><button class="p petit" data-d="fermer">Fermer</button></div></header>
+    ${appsMac.length ? `<nav class="d-apps" aria-label="Apps de création">${appsMac.map(a => `<button data-app="${esc(a.id)}" title="Ouvrir ${esc(a.nom)}"${a.ouverte ? ' class="ouverte"' : ''}><img src="/bureau/icone?id=${encodeURIComponent(a.id)}" alt="${esc(a.nom)}"></button>`).join('')}</nav>` : ''}
+    <section><h2>Documents principaux</h2>${discret ? cache : P8.length ? `<div class="d-cartes">${P8.map(x => { const b = x.doc === undefined; return `<${b ? 'a ' + attrLien(x.u) : `button data-doc="${x.doc}"`} class="carte" data-usage="${esc(x.k)}"><span class="vignette">${b ? `<i>${esc(x.g)}</i>` : `<i>${esc(x.g)}</i><img src="/bureau/apercu?c=${encodeURIComponent(docs[x.doc].c)}" alt="" loading="lazy">`}</span><b>${esc(x.t)}</b><span>${esc(x.g)} · ${esc(x.pq)}</span></${b ? 'a' : 'button'}>`; }).join('')}</div>` : docsDe === d.cle && docsRate ? rateD() : `<p class="ctx">${docsDe === d.cle ? 'Rien pour le moment. Ajoute des mots-clés ou un lien.' : 'Recherche…'}</p>`}</section>
+    <div class="d-colonnes">${colonneD('Notion', discret ? 0 : l.pages.length + d.liens.length, discret ? cache : `<ul class="lignes">${d.liens.map((x, i) => `<li><button class="vers" data-delier="${i}" title="Retirer ce lien" aria-label="Retirer ${esc(x.t)}">×</button><a ${attrLien(x.u)} data-usage="${esc(x.u)}"><b>${esc(x.t)}</b><span>Lien ajouté</span></a></li>`).join('')}${l.pages.slice(0, 40).map(x => ligneD(attrLien(lienNotion(x.u)), x.t, quand(x.m), (nPar.get(x.p) || {}).t || '', x.id)).join('')}</ul>${pil.notion.etat === 'absent' ? '<div class="cmd"><button class="p petit" data-pilote2="relier">Relier Notion pour tout voir</button></div>' : l.pages.length + d.liens.length ? '' : '<p class="ctx">Aucune page trouvée avec ces mots-clés.</p>'}`)}
+      ${colonneD('Claude', discret ? 0 : l.artefacts.length + l.disc.length, discret ? cache : `<ul class="lignes">${[...l.artefacts].sort((a, b) => b.nb - a.nb).map(x => ligneD(attrLien(x.u), x.t, quand(x.date), x.nb > 1 ? `Page utilisée dans ${x.nb} discussions` : 'Page', x.u)).join('')}${[...l.disc].sort((a, b) => (b.tours || 0) - (a.tours || 0)).map(s => ligneD(attrLien(lienClaude(s)), s.t || 'Sans titre', quand(s.date), s.tours ? mots1(s.tours, 'échange', 'échanges') : 'Discussion', s.id)).join('')}</ul>${l.artefacts.length + l.disc.length ? '' : '<p class="ctx">Aucune discussion trouvée avec ces mots-clés.</p>'}`)}
+      ${colonneD('Documents du Mac', discret ? 0 : docs.length, discret ? cache : `<ul class="lignes">${docs.map((x, i) => `<li><button class="vers" data-finder="${i}" title="Voir dans le Finder" aria-label="Voir ${esc(x.t)} dans le Finder">↗</button><button data-doc="${i}" data-usage="${esc(x.c)}"><b>${esc(x.t)}</b><em>${esc(x.ext)}</em><span>${esc([x.dossier, x.fois ? mots1(x.fois, 'ouverture', 'ouvertures') : ''].filter(Boolean).join(' · '))}</span></button></li>`).join('')}</ul>${docs.length ? '' : docsDe === d.cle && docsRate ? rateD() : `<p class="ctx">${docsDe === d.cle ? 'Aucun document trouvé avec ces mots-clés.' : 'Recherche…'}</p>`}`)}</div>
+    <section><h2>Musique</h2>${musiqueDossier(d)}</section>
+    <section><h2>Images et vidéos<em>${nf(vus.length)}</em></h2><div class="cmd" role="group" aria-label="Type de fichier">${[['tout', 'Tout'], ['image', 'Images'], ['video', 'Vidéos']].map(([g, t]) => `<button class="p petit" data-dgenre="${g}" aria-pressed="${dosGenre === g}">${t} · ${nf(par[g])}</button>`).join('')}${vus.length ? `<button class="p petit" data-d="choisir">Choisir ${vus.length > 1 ? `ces ${nf(vus.length)}` : 'ce fichier'}</button>` : ''}</div>
+      <div class="d-images">${vus.slice(0, dosNb).map(x => `<button data-dimage="${x.id}" draggable="true" aria-pressed="${choix.has(x.id)}" title="${esc(titre(x))}" class="${detouree(x)}"><img src="${esc(x.mini)}" alt="${esc(titre(x))}" loading="lazy" draggable="false">${x.type === 'video' ? `<i>▶ ${x.duree ? minutes(x.duree) : ''}</i>` : ''}</button>`).join('')}</div>${vus.length > dosNb ? `<div class="cmd"><button class="p petit" data-d="plus">Voir plus (${nf(vus.length - dosNb)})</button></div>` : ''}${X.length ? '<p class="ctx">Clique pour choisir, double-clique pour voir en grand, ou glisse une image vers la session.</p>' : '<p class="ctx">Aucune image dans ce dossier pour le moment.</p>'}</section></div>`;
+  e.scrollTop = haut;
+}
+async function actionDossier(a) {
+  const d = dossierDe(dossierOuvert), note = noteDe(dossierOuvert), cle = cleCourte('dossier.', dossierOuvert);
+  if (!d) return;
+  if (a === 'fermer') fermerDossier();
+  else if (a === 'chercher') { docsDe = ''; rendreDossier(); await chercherDocs(d.cle, d.mots); if (dossierOuvert === d.cle) rendreDossier(); }
+  else if (a === 'plus') { dosNb += 96; rendreDossier(); }
+  else if (a === 'choisir') { choisirImages(d.ids.filter(id => dosGenre === 'tout' || (it(id).type === 'video') === (dosGenre === 'video')).slice(0, 400), true); rendreDossier(); }
+  else if (a === 'session') mettreEnSession(d.ids.filter(id => dosGenre === 'tout' || (it(id).type === 'video') === (dosGenre === 'video')).slice(0, 200));
+  else if (a === 'explorer') {
+    const id = d.cle.slice(2), c = (P.collections || []).find(x => x.id === id);
+    if (d.cle[0] === 'p') { fermerDossier(); montrerProjet(id); }
+    else if (c && c.parent === 'sessions') { await enregistrer([{op:'reglage', cle:'session.active', valeur:id}]); rendreSession(); jouerSession(); }
+    else if (c && c.parent === 'series') { fermerDossier(); montrerSerie(id); }
+    else { const l = d.ids.slice(0, 60); fermerDossier(); arreterPilote(); demande++; mode = 'series'; serie = null; choisi = null; rendreModes(); montrer(spirale(l), l.slice(1, 20).map((x, n) => [l[n], x])); }
+  }
+  else if (a === 'mots') {
+    const r = await fenetre('Mots-clés du dossier', `<p>Ils retrouvent les pages Notion, les discussions Claude et les documents de ce dossier. Le nom du dossier compte déjà. Sépare-les par des virgules.</p><label><span class="cache">Mots-clés</span><input type="text" value="${esc(note.mots || '')}" maxlength="200" autocomplete="off" placeholder="Un nom, une marque"></label>`, [['ok', 'Enregistrer']]);
+    if (r && await enregistrer([{op:'reglage', cle, valeur:{...note, mots:r.t}}], 'mots-clés changés')) { const k = dossierOuvert; dossierOuvert = ''; ouvrirDossier(k); }
+  }
+  else if (a === 'lien') {
+    const r = await fenetre('Ajouter un lien', '<p>Une page Notion, un artefact Claude, un site… Le lien reste dans Ghostview, sur ce Mac.</p><label class="champ"><span>Nom</span><input type="text" maxlength="120" autocomplete="off"></label><label class="champ"><span>Adresse</span><input type="url" name="u" maxlength="500" autocomplete="off" placeholder="https://"></label>', [['ok', 'Ajouter']]);
+    if (!r) return;
+    if (!/^https:\/\/\S+\.\S+/.test(r.champs.u || '')) { avis('L’adresse doit commencer par https://'); return; }
+    if (await enregistrer([{op:'reglage', cle, valeur:{...note, liens:[...d.liens, {t:r.t || r.champs.u.slice(8, 60), u:r.champs.u.trim()}].slice(-60)}}], 'lien ajouté')) rendreDossier();
+  }
+}
+$('dossier').addEventListener('click', e => {
+  const b = e.target.closest('button,a');
+  if (!b) return;
+  const d = b.dataset;
+  if (d.usage) compterUsage(d.usage);
+  if (d.doc) essayer(() => api('/bureau/ouvrir', {c:docs[+d.doc].c}));
+  else if (d.finder) essayer(() => api('/bureau/ouvrir', {c:docs[+d.finder].c, finder:true}));
+  else if (d.app) essayer(() => api('/bureau/app', {id:d.app}));
+  else if (d.d) actionDossier(d.d);
+  else if (d.pilote2) relierNotion();
+  else if (d.dgenre) { dosGenre = d.dgenre; dosNb = 48; rendreDossier(); }
+  else if (d.dimage) { choisirImages([d.dimage]); b.setAttribute('aria-pressed', choix.has(d.dimage)); }
+  else if (d.delier) { const note = noteDe(dossierOuvert); enregistrer([{op:'reglage', cle:cleCourte('dossier.', dossierOuvert), valeur:{...note, liens:dossierDe(dossierOuvert).liens.filter((x, i) => i !== +d.delier)}}], 'lien retiré').then(ok => { if (ok) rendreDossier(); }); }
+});
+$('dossier').addEventListener('dblclick', e => { const b = e.target.closest('[data-dimage]'); if (b) { choix.delete(b.dataset.dimage); majChoix(); choisir(b.dataset.dimage); } });
+$('dossier').addEventListener('dragstart', e => { const b = e.target.closest('[data-dimage]'); if (b) { e.dataTransfer.effectAllowed = 'copy'; e.dataTransfer.setData('text/x-ghostview', b.dataset.dimage); } });
+// Un document sans aperçu garde son étiquette.
+$('dossier').addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.remove(); }, true);
+/** Dans la colonne : les sessions, les séries et les dossiers. */
+function dossiersHTML() {
+  const parents = new Set((P.collections || []).map(c => c.parent).filter(Boolean)), tous = (P.collections || []).filter(c => !['series', 'sessions', 'dossiers'].includes(c.id) && !(parents.has(c.id) && !(c.ids || []).length));
+  if (!tous.length) return '';
+  const groupe = (t, l) => l.length ? `<span class="axe">${t}</span><ul class="lignes">${l.map(c => `<li><button data-dossier="c:${esc(c.id)}" data-f="d:${esc(c.id)}" aria-pressed="${dossierOuvert === 'c:' + c.id}"><b>${esc(c.nom)}</b><em>${nf((c.ids || []).filter(it).length)}</em></button></li>`).join('')}</ul>` : '';
+  const s = laSession();
+  return section('dossiers', 'Sessions et dossiers', nf(tous.length), groupe('Sessions', tous.filter(c => c.parent === 'sessions').reverse()) + groupe('Séries', tous.filter(c => c.parent === 'series')) + groupe('Dossiers', tous.filter(c => !['sessions', 'series'].includes(c.parent)).reverse()) + `<div class="cmd"><button class="p petit" data-a="session-nouvelle" data-f="sn">Nouvelle session</button></div>`);
+}
+
+// ── Musique : un petit lecteur, et des liens avec ce que tu fais ──
+let plusMusique = false, signeLecteur = '', ecoute = {};
+const musDe = cle => { const v = P.reglages[cleCourte('musique.', cle)]; return v && typeof v === 'object' ? {pistes:Array.isArray(v.pistes) ? v.pistes : [], clip:v.clip || null} : {pistes:[], clip:null}; };
+/** Ce sur quoi tu travailles : le dossier ouvert, la session, le projet ou la série. */
+function travail() {
+  const cle = dossierOuvert || (mode === 'session' && laSession() ? 'c:' + laSession().id : mode === 'projet' && projet ? 'p:' + projet.id : mode === 'series' && serie ? 'c:' + serie : mode === 'boules' && boule && !poste ? ((P.collections || []).some(c => c.id === boule.id) ? 'c:' : 'p:') + boule.id : '');
+  const d = cle && dossierDe(cle);
+  return d ? {cle, nom:d.nom} : null;
+}
+const morceau = () => duMorceau() ? {id:duMorceau(), titre:titreEnCours.morceau, artiste:titreEnCours.artiste} : null;
+function plusPiste(m, p, min) {
+  const x = m.pistes.find(y => y.id === p.id);
+  return {...m, pistes:(x ? m.pistes.map(y => y === x ? {...x, min:Math.round(((x.min || 0) + min) * 10) / 10} : y) : [...m.pistes, {...p, min}]).sort((a, b) => (b.min || 0) - (a.min || 0)).slice(0, 40)};
+}
+const garderMusique = (cle, m, nom) => enregistrer([{op:'reglage', cle:cleCourte('musique.', cle), valeur:m.pistes.length || m.clip ? m : null}], nom);
+// Toutes les 30 s d'écoute pendant un travail. Après 2 minutes ensemble, le lien est gardé.
+setInterval(() => {
+  const w = travail(), p = morceau();
+  if (document.hidden || !w || !p || !titreEnCours.joue) return;
+  const k = w.cle + '|' + p.id;
+  ecoute[k] = (ecoute[k] || 0) + .5;
+  if (ecoute[k] >= 2) { const min = ecoute[k]; ecoute[k] = 0; garderMusique(w.cle, plusPiste(musDe(w.cle), p, min)).then(ok => { if (ok) { rendreLecteur(); if (dossierOuvert) rendreDossier(); } }); }
+}, 30000);
+const tempsClip = bpm => bpm ? `${nf(Math.round(bpm))} temps par minute : un plan de 4 temps dure ${(240 / bpm).toFixed(1).replace('.', ',')} s, un plan de 8 temps ${(480 / bpm).toFixed(1).replace('.', ',')} s` : '';
+function musiqueDossier(d) {
+  const m = musDe(d.cle), p = morceau();
+  return (m.clip ? `<div class="d-clip"><div><span class="k">Musique du clip</span><b>${esc(m.clip.titre)}</b><span>${esc([m.clip.artiste, tempsClip(m.clip.bpm)].filter(Boolean).join(' · '))}</span></div><div class="cmd">${/^[A-Za-z0-9]{22}$/.test(m.clip.id || '') ? `<button class="p petit" data-inspi="${esc(m.clip.id)}">Écouter</button>` : ''}<button class="p petit" data-mus="clip-non">Retirer</button></div></div>` : '') +
+    (m.pistes.length ? `<ul class="lignes d-pistes">${m.pistes.slice(0, 12).map(x => `<li><button class="vers" data-mus="clip" data-piste2="${esc(x.id)}" title="Choisir pour le clip" aria-label="Choisir ${esc(x.titre)} pour le clip">♪</button><button data-inspi="${esc(x.id)}" title="Écouter dans Spotify"><b>${esc(x.titre)}</b><em>${x.min ? mots1(Math.max(1, Math.round(x.min)), 'min', 'min') : ''}</em><span>${esc(x.artiste)}${x.min ? ' · écouté pendant ce travail' : ' · souhaité'}</span></button></li>`).join('')}</ul>` : '<p class="ctx">Les morceaux que tu écoutes au moins 2 minutes pendant ce travail apparaîtront ici. Tu peux aussi en choisir un pour un clip.</p>') +
+    `<div class="cmd">${p ? `<button class="p petit" data-mus="associer">Associer « ${esc(p.titre)} »</button><button class="p petit" data-mus="clip-encours">Le choisir pour le clip</button>` : ''}<button class="p petit" data-mus="souhait">Ajouter un morceau Spotify</button>${m.pistes.length ? '<button class="p petit" data-mus="oublier-tout">Oublier ces morceaux</button>' : ''}</div>`;
+}
+const bpmActuel = () => { const t = tempoActif(); return t ? Math.round(t.bpm * 10) / 10 : null; };
+async function actionMusique(a, id) {
+  const w = travail(), p = morceau();
+  if (a === 'accorder') { accorder(); return; }
+  if (!w) { avis('Ouvre d’abord un dossier ou une session'); return; }
+  const m = musDe(w.cle);
+  let r = null, nom = '';
+  if (a === 'associer' && p) { r = plusPiste(m, p, 0); nom = `« ${p.titre} » associé à « ${w.nom} »`; }
+  else if (a === 'clip-encours' && p) { r = {...plusPiste(m, p, 0), clip:{...p, bpm:bpmActuel()}}; nom = `« ${p.titre} » choisi pour le clip`; }
+  else if (a === 'clip') { const x = m.pistes.find(y => y.id === id); if (x) { r = {...m, clip:{id:x.id, titre:x.titre, artiste:x.artiste, bpm:p && p.id === id ? bpmActuel() : null}}; nom = `« ${x.titre} » choisi pour le clip`; } }
+  else if (a === 'clip-non') { r = {...m, clip:null}; nom = 'musique du clip retirée'; }
+  else if (a === 'oublier-tout') { r = {...m, pistes:[]}; nom = 'morceaux oubliés'; }
+  else if (a === 'souhait') {
+    const q = await fenetre('Ajouter un morceau', '<p>Dans Spotify : clic droit sur un morceau, Partager, Copier le lien.</p><label class="champ"><span>Titre et artiste</span><input type="text" maxlength="120" autocomplete="off" placeholder="Titre, artiste"></label><label class="champ"><span>Lien Spotify</span><input type="url" name="u" maxlength="300" autocomplete="off" placeholder="https://open.spotify.com/track/…"></label><label class="champ"><input type="checkbox" name="clip"> Le choisir pour le clip</label>', [['ok', 'Ajouter']]);
+    if (!q) return;
+    const x = /track[/:]([A-Za-z0-9]{22})/.exec(q.champs.u || '');
+    if (!x || !q.t) { avis('Il faut un titre et le lien d’un morceau Spotify'); return; }
+    const [titreM, ...art] = q.t.split(','), s = {id:x[1], titre:titreM.trim(), artiste:art.join(',').trim()};
+    r = {...plusPiste(m, s, 0), clip:q.champs.clip ? {...s, bpm:null} : m.clip}; nom = `« ${s.titre} » ajouté`;
+  }
+  if (r && await garderMusique(w.cle, r, nom)) { avis(nom[0].toUpperCase() + nom.slice(1)); rendreLecteur(); if (dossierOuvert) rendreDossier(); if (mode === 'session') rendreModes(); }
+}
+/** Des visuels dans l'énergie du morceau : calmes et doux, ou vifs et contrastés. */
+function vivacite(x) {
+  if (x._v === undefined) { const l = labs(x).slice(0, 5); x._v = l.length ? l.reduce((s, q) => s + Math.hypot(q[1], q[2]), 0) / l.length / 60 * .55 + (Math.max(...l.map(q => q[0])) - Math.min(...l.map(q => q[0]))) / 100 * .45 : null; }
+  return x._v;
+}
+function accorder() {
+  const bpm = bpmActuel(), forceM = presence > .5 && energieBut > 0 ? energie : bpm ? borner((bpm - 60) / 110, 0, 1) : null;
+  if (forceM === null) { avis('Lance un morceau et laisse-le jouer quelques secondes, ou tape le tempo avec T'); return; }
+  arreterPilote(); demande++; fermerDossier();
+  const l = I.filter((x, i) => x && libre(i) && vivacite(x) !== null).sort((a, b) => vivacite(a) - vivacite(b)), vus = new Map(), pris = [];
+  if (!l.length) return;
+  // Le rang, pas la valeur : un morceau calme donne toujours les images les plus calmes.
+  const c = Math.round(forceM * (l.length - 1)), large = Math.max(60, Math.round(l.length * .06)), zone = l.slice(Math.max(0, c - large), c + large);
+  for (let i = zone.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [zone[i], zone[j]] = [zone[j], zone[i]]; }
+  if (voix > .4) zone.sort((a, b) => (b.contenu === 'PERSONNAGES') - (a.contenu === 'PERSONNAGES'));
+  for (const x of zone) { const k = (x.prompt || x.id).slice(0, 50); if ((vus.get(k) || 0) < 2) { vus.set(k, (vus.get(k) || 0) + 1); pris.push(x.id); if (pris.length >= (L < 760 ? 18 : 32)) break; } }
+  mode = 'accord'; choisi = null; $('panneau').hidden = true;
+  accord = {force:forceM, titre:titreEnCours && titreEnCours.morceau || '', bpm, mesure:presence > .5 && energieBut > 0};
+  rendreModes(); montrer(spirale(pris), pris.slice(1, 14).map(x => [pris[0], x])); rendreModes();
+}
+const consigneAccord = () => `<span>${accord.titre ? `Accordé à « ${esc(accord.titre)} »` : 'Accordé au tempo'} : ${accord.mesure ? 'énergie' : 'énergie estimée d’après le tempo'} ${Math.round(accord.force * 100)} %${accord.bpm ? `, ${Math.round(accord.bpm)} temps par minute` : ''}</span><button class="p petit" data-a="accorder">D’autres images</button><button class="p petit" data-a="session-tout">Mettre dans la session</button>`;
+
+function rendreLecteur() {
+  return;
+  const e = $('lecteur'), t = titreEnCours, p = morceau(), w = travail(), liste = laPlaylist();
+  const s = JSON.stringify([t && [t.joue, t.morceau, t.artiste, t.id, t.pochette], plusMusique, liste && liste.nom, w, rythmeActif, plusMusique ? [P.reglages.inspirations, lesMoments(), w && musDe(w.cle), avecMorceau().map(x => x[0])] : 0]);
+  if (s === signeLecteur) { avancerLecteur(); return; }
+  signeLecteur = s;
+  const actif = t && t.morceau, titreL = actif ? t.morceau : liste ? liste.nom || 'Ma playlist' : 'Musique';
+  e.innerHTML = `${plusMusique ? `<div id="musique-plus">${musiqueHTML()}<span class="k sep">Avec ce que tu fais</span><p class="ctx">${w ? `Travail en cours : <b>${esc(w.nom)}</b>` : 'Ouvre un dossier ou une session pour lui associer ce morceau.'}</p><div class="cmd">${w && p ? '<button class="p petit" data-mus="associer">Associer</button><button class="p petit" data-mus="clip-encours">Pour le clip</button>' : ''}<button class="p petit" data-mus="accorder">Images accordées</button></div>${avecMorceau().length ? `<p class="ctx">Déjà écouté avec :</p><div class="cmd">${avecMorceau().slice(0, 6).map(([k, nom]) => `<button class="p petit" data-dossier="${esc(k)}">${esc(nom)}</button>`).join('')}</div>` : ''}</div>` : ''}
+    <div class="l-barre"><span class="l-image">${t && t.pochette ? `<img src="/bureau/pochette?r=${esc(t.pochette)}" alt="">` : ''}</span><button class="l-titre" data-lecteur="plus" aria-expanded="${plusMusique}" title="Tempo, moments forts et musique du travail"><b>${esc(titreL)}</b><span>${esc(actif ? t.artiste : 'Spotify')}</span></button>
+    ${actif || liste ? `<button class="l-cmd${actif && t.joue ? ' joue' : ''}" data-musique="${actif ? 'pause' : 'lire'}" aria-label="${actif && t.joue ? 'Pause' : 'Lire'}"></button>` : ''}${actif ? '<button class="l-cmd suivant" data-musique="suivant" aria-label="Morceau suivant"></button>' : ''}</div><i class="l-temps"><i></i></i>`;
+  avancerLecteur();
+}
+function avancerLecteur() {
+  const x = document.querySelector('.l-temps > i'), t = titreEnCours, pos = t && t.duree ? (t.joue ? t.position + (Date.now() - t.lu) / 1000 : t.position) / t.duree : 0;
+  if (x) x.style.transform = `scaleX(${borner(pos || 0, 0, 1).toFixed(4)})`;
+}
+setInterval(() => { if (!document.hidden && titreEnCours && titreEnCours.joue) avancerLecteur(); }, 1000);
+/** Les dossiers et les sessions déjà associés au morceau qui joue. */
+function avecMorceau() {
+  const id = duMorceau();
+  if (!id) return [];
+  return [...lesProjets().map(p => ['p:' + p.id, p.nom]), ...(P.collections || []).map(c => ['c:' + c.id, c.nom])].filter(([k]) => { const m = musDe(k); return m.pistes.some(x => x.id === id) || (m.clip && m.clip.id === id); });
+}
+
+// ── Les commandes du bureau ──
+function actionBureau(a, x) {
+  if (a === 'session' && x) basculerSession(x.id);
+  else if (a === 'session-jouer') jouerSession();
+  else if (a === 'session-idees') jouerSession();
+  else if (a === 'session-gerer') gererSession();
+  else if (a === 'session-nouvelle') nouvelleSession();
+  else if (a === 'session-page') { const s = laSession(); if (s) ouvrirDossier('c:' + s.id); }
+  else if (a === 'session-cerveau') { const s = laSession(); if (s) envoyerCerveau([...dansSession()].slice(0, 40), s.nom); }
+  else if (a === 'session-tout') { if (poste) mettreEnSession(poste.ids); }
+  else if (a === 'journal-vider') viderJournal();
+  else if (a === 'accorder') accorder();
+}
+/** Renvoie vrai si la touche a servi. */
+function toucheBureau(e, cmd, k) {
+  if (!$('entree').hidden) return false;
+  const cerveau = !$('cerveau').hidden;
+  if (cmd && k === 'z' && !e.altKey) { if (cerveau && !false) return false; e.preventDefault(); if (false) refaireFait(); else annulerFait(); return true; }
+  if (cmd && !e.altKey && (e.key === '[' || e.key === ']' || e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); allerVue(e.key === '[' || e.key === 'ArrowLeft' ? -1 : 1); return true; }
+  if (cmd || e.altKey || cerveau) return false;
+  if (e.key === 'Escape' && plusMusique) { plusMusique = false; rendreLecteur(); return true; }
+  if (e.key === 'Escape' && dossierOuvert && !choisi && !choix.size) { fermerDossier(); return true; }
+  if (k === 'v') { changerGenre('video'); return true; }
+  if (false) {
+    const i = !choisi && !choix.size && souris ? sous(...souris) : -1;
+    if (choix.size) mettreEnSession([...choix]); else if (choisi) basculerSession(choisi); else if (i >= 0 && !dossierOuvert) basculerSession(I[i].id); else avis('Passe la souris sur une image, puis appuie sur A');
+    return true;
+  }
+  return false;
+}
+let souris = null;
+toile.addEventListener('pointermove', e => { souris = [e.clientX, e.clientY]; });
+toile.addEventListener('pointerleave', () => { souris = null; });
+// Les boutons « précédent » et « suivant » de la souris
+addEventListener('mouseup', e => { if ((e.button === 3 || e.button === 4) && $('entree').hidden) { e.preventDefault(); allerVue(e.button === 3 ? -1 : 1); } });
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-genre],[data-dossier],[data-mus],[data-lecteur],[data-s-image],#b-avant,#b-apres');
+  if (!b) { if (plusMusique && !e.target.closest('#lecteur,dialog') && e.target.isConnected) { plusMusique = false; rendreLecteur(); } return; }
+  const d = b.dataset;
+  if (b.id === 'b-avant') allerVue(-1);
+  else if (b.id === 'b-apres') allerVue(1);
+  else if (d.genre) changerGenre(d.genre);
+  else if (d.dossier) ouvrirDossier(d.dossier);
+  else if (d.mus) actionMusique(d.mus, d.piste2);
+  else if (d.lecteur) { plusMusique = !plusMusique; rendreLecteur(); if (plusMusique) suivreMusique(); }
+  else if (d.sImage && it(d.sImage)) { fermerDossier(); if (mode === 'session') choisir(d.sImage); else voyager(d.sImage); }
+});
+
 
 // ═════════ Démarrage ═════════
 let cleCarte = '', entree1 = false;
@@ -2366,6 +3401,8 @@ function entrer() {
     const m = $('e-musique');
     if (laPlaylist() && m) { try { localStorage.setItem('ghostview.musique', m.checked ? '1' : '0'); } catch (e) {} if (m.checked) musique('demarrer'); }
   }
+  cadrer(); rendreSession(); rendreLecteur();
+  if (laPlaylist()) setTimeout(suivreMusique, 1500);
   $('entree').classList.add('part');
   setTimeout(() => { $('entree').hidden = true; }, CALME ? 0 : 500);
   dernierGeste = performance.now();
@@ -2399,7 +3436,9 @@ async function demarrer() {
   if (laPlaylist()) { $('e-son').hidden = false; $('e-son').querySelector('span').textContent = `Lancer « ${laPlaylist().nom || 'Ma playlist'} » dans Spotify`; $('e-musique').checked = veutMusique(); }
   $('e-barre').hidden = true; $('b-entrer').textContent = 'Entrer'; $('b-entrer').disabled = false; $('b-entrer').focus();
   requestAnimationFrame(image);
+  suivrePilotage(); rendreSession(); rendreLecteur(); majGenre();
   const id = location.hash.slice(1);
+  if (false) { $('entree').hidden = true; history.replaceState(null, '', location.pathname); cadrer(); jouerSession(); }
   if (PAR.has(id)) { $('entree').hidden = true; voyager(id); }
   // Le serveur reste allumé tant que la page est ouverte.
 }
