@@ -9,7 +9,7 @@ window.SV = {
   version: "v8.7-a",
   oracleUrl: "#oracle",
   /* le site Framer : c'est le site personnel de Sam (son parcours, ses images), pas « le site du studio » */
-  home: { url: "https://fantastic-terms-202563.framer.app/", label: "Le site perso de Sam" },
+  home: null, // 25.12.2026 : plus de lien Framer, à la demande de Sam
   signature: "Poste de pilotage — développé par Studio Visions",
   media: "media/",
   img: "img/",
